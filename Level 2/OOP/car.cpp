@@ -46,13 +46,13 @@ class vehicle{
         int price;
         string name;
         date produced;
-        dimeisions d;
+    
         engine e;
         record rec;
         status av;
     public:
-        vehicle(int p,string n, date da,dimeisions dp,int co,engine en,record r){
-            price=p;name=n;produced=da;d=dp;c=color(co);e=en;rec=r;
+        vehicle(int p,string n, date da,int co,engine en,record r){
+            price=p;name=n;produced=da;c=color(co);e=en;rec=r;
             totalCount++;
             availableCount++;
             av=status(2);
@@ -66,10 +66,15 @@ class vehicle{
             av=status (1);
             availableCount--;
         }
+        void hold_re(){
+            av=status(2);
+            availableCount++;
+        }
         
         virtual void set_sp(void)=0;
         virtual void get(void)=0;
         virtual string is_nat(void)=0;
+        virtual ~vehicle()=default;
 
         
 
@@ -108,7 +113,7 @@ class sport:public vehicle{
 
 
 
-// vehicle::int totalCoun=0;
+int vehicle::totalCount=0;
 
 int main(){
 
