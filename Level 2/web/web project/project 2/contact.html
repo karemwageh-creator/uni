@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Computing Department</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap header-row">
+  <a class="brand" href="index.html">Computing Department</a>
+  <nav aria-label="Main navigation"><ul class="nav">
+    <li><a href="index.html">Home</a></li><li><a href="programs.html">Programs</a></li><li><a aria-current="page" href="contact.html">Contact</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="wrap">
+  <section class="hero"><p class="eyebrow">Get in touch</p><h1>Contact the department</h1><p>Send a question about programs, courses, or student support.</p></section>
+  <div class="contact-layout">
+    <section class="card form-card"><h2>Send a message</h2>
+      <form action="mailto:department@example.edu" method="post" enctype="text/plain">
+        <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="topic">Topic</label><select id="topic" name="topic" required><option value="">Choose a topic</option><option value="course">Course information</option><option value="timetable">Timetable</option><option value="support">Student support</option></select></div>
+        <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="6" required></textarea></div>
+        <button class="button" type="submit">Send message</button>
+      </form>
+      <p class="note">Replace department@example.edu with the department's official email before publishing.</p>
+    </section>
+    <aside class="card details"><h2>Location</h2><address>Computing Department<br>Suez Canal University<br>Ismailia, Egypt</address><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Suez+Canal+University+Ismailia+Egypt" target="_blank" rel="noopener noreferrer">View the university on Google Maps</a></p><p>Email: department@example.edu</p></aside>
+  </div>
+</main>
+<footer class="footer"><div class="wrap footer-row"><p>Computing Department</p><p><a href="index.html">Home</a> · <a href="programs.html">Programs</a></p></div></footer>
+</body></html>

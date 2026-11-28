@@ -1,0 +1,14 @@
+LAB REPORT TEMPLATE
+
+Student name:
+Course:
+Lab title:
+Date:
+
+Aim:
+
+Steps:
+
+Result:
+
+Conclusion:

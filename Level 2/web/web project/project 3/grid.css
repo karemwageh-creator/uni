@@ -1,0 +1,40 @@
+/* ==========================================================
+   grid.css  -  Deliverable 3: twelve-column grid
+   Mobile first: one column. At 48rem the row becomes 12 columns.
+
+   Breakpoint 48rem (768px), justified from content:
+   a service block needs about 14rem for a heading and a button.
+   Three blocks side by side need 3 x 14rem = 42rem plus gaps,
+   so below 48rem they stack, above it they sit in a row.
+   ========================================================== */
+@layer grid {
+
+  .container {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: var(--space-3);
+  }
+
+  /* Small screens: one column. minmax(0, 1fr) lets tracks shrink
+     below their content width, so long words cannot break the grid. */
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 48rem) {
+    .row {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    /* SPANS: how many columns the item covers */
+    .col-4  { grid-column-end: span 4; }
+    .col-6  { grid-column-end: span 6; }
+    .col-8  { grid-column-end: span 8; }
+    .col-12 { grid-column-end: span 12; }
+
+    /* OFFSET: start the item at column 3 (leaves 2 empty columns before it) */
+    .offset-2 { grid-column-start: 3; }
+  }
+}

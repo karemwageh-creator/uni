@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Web Design and Development</title>
+</head>
+<body>
+  <a href="#main-content">Skip to main content</a>
+  <header>
+    <h1>Web Design and Development</h1>
+    <p>Course Mini-Site</p>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home page</a></li>
+        <li><a href="staff.html">Course staff page</a></li>
+        <li><a href="schedule.html">Course schedule page</a></li>
+        <li><a href="register.html">Course registration page</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content">
+    <h2>Course Registration</h2>
+    <p>This is a demonstration form. It does not save or send information.</p>
+    <form action="#" method="get">
+      <fieldset>
+        <legend>Student details</legend>
+        <p>
+          <label for="full-name">Full name:</label>
+          <input type="text" id="full-name" name="full_name" pattern=".*\S.*" title="Enter your full name (not only spaces)" required>
+        </p>
+        <p>
+          <label for="email">Email address:</label>
+          <input type="email" id="email" name="email" required>
+        </p>
+        <p>
+          <label for="student-number">Student number:</label>
+          <input type="text" id="student-number" name="student_number" inputmode="numeric" pattern="[0-9]{5,10}" title="5 to 10 digits, numbers only" required>
+        </p>
+        <p>
+          <label for="birth-date">Date of birth:</label>
+          <input type="date" id="birth-date" name="birth_date">
+        </p>
+        <p>
+          <label for="phone">Phone number:</label>
+          <input type="tel" id="phone" name="phone">
+        </p>
+        <p>
+          <label for="website">Website (optional):</label>
+          <input type="url" id="website" name="website">
+        </p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Study type</legend>
+        <p>
+          <input type="radio" id="regular" name="study_type" value="regular" required>
+          <label for="regular">Regular</label>
+        </p>
+        <p>
+          <input type="radio" id="credit" name="study_type" value="credit">
+          <label for="credit">Credit hours</label>
+        </p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Updates</legend>
+        <p>
+          <input type="checkbox" id="announcements" name="updates" value="announcements">
+          <label for="announcements">Send me course announcements</label>
+        </p>
+      </fieldset>
+
+      <p>
+        <label for="message">Message (optional):</label>
+        <textarea id="message" name="message" rows="4" cols="35"></textarea>
+      </p>
+
+      <p>
+        <button type="submit">Submit registration</button>
+        <button type="reset">Reset form</button>
+        <button type="button">Help</button>
+      </p>
+    </form>
+  </main>
+  <aside>
+    <h2>Before submitting</h2>
+    <p>Check that your name and email address are correct.</p>
+  </aside>
+  <footer>
+    <p>Web Design and Development Course</p>
+    <p><a href="mailto:course@example.com">Email the course team</a></p>
+  </footer>
+</body>
+</html>

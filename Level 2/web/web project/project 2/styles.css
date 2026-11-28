@@ -1,0 +1,103 @@
+:root {
+  /* Palette */
+  --ink: #172554;
+  --primary: #1d4ed8;
+  --accent: #0f766e;
+  --paper: #ffffff;
+  --surface: #eff6ff;
+  --border: #cbd5e1;
+  --muted: #475569;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Type scale: base 1rem, ratio 1.25 */
+  --base: 1rem;
+  --ratio: 1.25;
+  --small: .8rem;
+  --step-1: 1.25rem;
+  --step-2: 1.5625rem;
+  --step-3: 1.953rem;
+  --step-4: 2.441rem;
+  /* Spacing */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --radius: .75rem;
+}
+* { box-sizing: border-box; }
+
+/* Page skeleton placed by named areas */
+body { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; grid-template-areas: "header" "main" "footer"; min-height: 100vh; margin: 0; color: var(--ink); background: var(--paper); font: var(--base)/1.6 var(--font); }
+.site-header { grid-area: header; }
+main { grid-area: main; }
+.footer { grid-area: footer; }
+
+img, iframe { max-width: 100%; }
+a { color: var(--primary); text-underline-offset: .18em; }
+a:hover { color: var(--accent); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: .2rem solid var(--accent); outline-offset: .2rem; }
+
+/* Phone design first: these are the base styles */
+.wrap { width: min(100% - 1.25rem, 72rem); margin-inline: auto; }
+.skip-link { position: absolute; z-index: 10; top: var(--space-2); left: var(--space-2); padding: var(--space-2) var(--space-4); color: white; background: var(--ink); transform: translateY(-180%); }
+.skip-link:focus { transform: translateY(0); }
+.skip-link:focus + .site-header { margin-top: calc(var(--space-12) + var(--space-2)); }
+.site-header, .footer { background: var(--surface); border-bottom: 1px solid var(--border); }
+.header-row, .nav, .footer-row { display: flex; gap: var(--space-4); }
+.header-row { flex-direction: column; align-items: flex-start; flex-wrap: wrap; min-height: 5rem; padding-block: var(--space-3); }
+.brand { color: var(--ink); font-size: var(--step-1); font-weight: 800; text-decoration: none; }
+.nav { align-items: center; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.nav a { display: inline-block; padding: var(--space-2); font-weight: 650; text-decoration: none; }
+.nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-thickness: .15rem; }
+.hero { max-width: 52rem; padding-block: var(--space-8); }
+.eyebrow { margin: 0 0 var(--space-2); color: var(--accent); font-size: var(--small); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { max-width: 18ch; font-size: clamp(var(--step-3), 6vw, var(--step-4)); line-height: 1.12; }
+h2 { font-size: clamp(var(--step-2), 4vw, var(--step-3)); line-height: 1.2; }
+h3 { font-size: clamp(var(--step-1), 2.5vw, var(--step-2)); line-height: 1.25; }
+.hero > p:last-child { max-width: 62ch; color: var(--muted); font-size: var(--step-1); }
+.section { margin-block: var(--space-8) var(--space-12); }
+.news-grid, .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space-6); }
+.card, .photo { border: 1px solid var(--border); border-radius: var(--radius); background: white; box-shadow: 0 .25rem 1rem rgb(23 37 84 / 8%); }
+.card { padding: var(--space-4); }
+.news-grid .card { display: flex; flex-direction: column; align-items: flex-start; }
+.news-grid .card a { margin-top: auto; font-weight: 700; }
+.date, .note { color: var(--muted); font-size: var(--small); }
+.table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+table { width: 100%; min-width: 42rem; border-collapse: collapse; text-align: left; }
+caption { padding: var(--space-3); color: var(--muted); text-align: left; }
+th, td { padding: var(--space-3) var(--space-4); border: 1px solid var(--border); }
+thead, tbody th { background: var(--surface); }
+.photo { overflow: hidden; margin: 0; }
+.photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.photo figcaption { padding: var(--space-3) var(--space-4); font-weight: 650; }
+.flex-list { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.flex-list .card { flex: 1 1 15rem; }
+.video { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius); background: var(--ink); }
+.video iframe { display: block; width: 100%; height: 100%; border: 0; }
+.contact-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+.field { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-4); }
+input, select, textarea { width: 100%; min-height: 2.75rem; padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-radius: .35rem; color: var(--ink); background: white; font: inherit; }
+textarea { resize: vertical; }
+.button { min-height: 2.75rem; padding: var(--space-2) var(--space-6); border: 0; border-radius: .4rem; color: white; background: var(--primary); font: inherit; font-weight: 750; cursor: pointer; }
+.button:hover { background: var(--ink); }
+address { font-style: normal; }
+.footer { margin-top: var(--space-12); border-top: 1px solid var(--border); }
+.footer-row { flex-direction: column; align-items: flex-start; flex-wrap: wrap; min-height: 5rem; padding-block: var(--space-4); }
+.footer-row p { margin: 0; }
+
+@media (min-width: 35rem) {
+  /* Measured: the brand (233px), gap (16px) and nav (264px) need 513px in one row,
+     plus 32px of page margin = 545px, so from 35rem (560px) the header and footer fit on one line. */
+  .wrap { width: min(100% - var(--space-8), 72rem); }
+  .hero { padding-block: var(--space-12); }
+  .card { padding: var(--space-6); }
+  .header-row, .footer-row { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+@media (min-width: 41rem) {
+  /* Measured: at 41rem (656px) the details column reaches its 15rem (240px) minimum
+     and the form column is 22.5rem (360px), so from here the two columns sit side by side. */
+  .contact-layout { grid-template-columns: minmax(0, 1.5fr) minmax(15rem, 1fr); }
+}

@@ -1,0 +1,93 @@
+PROJECT 1 — SIMPLE HTML VERSION
+No CSS is used in this project, as requested.
+
+FILES
+- index.html: home/content page
+- staff.html: staff/content page
+- schedule.html: schedule table
+- register.html: registration form
+- lab-template.txt: file used by the download link
+
+PLANS — LANDMARKS AND HEADINGS
+1) index.html
+   header: site title and named navigation
+   main
+     h2 Welcome to the Course
+     h3 Course Outcomes
+   aside
+     h2 Course information
+   footer
+
+2) staff.html
+   header: site title and named navigation
+   main
+     h2 Course Staff
+   aside
+     h2 Need help?
+   footer
+
+3) schedule.html
+   header: site title and named navigation
+   main
+     h2 Course Schedule
+   aside
+     h2 Reminder
+   footer
+
+4) register.html
+   header: site title and named navigation
+   main
+     h2 Course Registration
+   aside
+     h2 Before submitting
+   footer
+
+FORM FIELD / CONTROL / VALIDATION / REASON
+- full_name / text / required / name is needed to identify the registration
+- email / email / required / course team needs an email to contact the student
+- student_number / number / min=1 and required / number must be positive and supplied
+- birth_date / date / no extra validation / optional; not needed to register
+- phone / tel / no extra validation / optional contact method
+- website / url / no extra validation / optional
+- study_type / radio / required / student must choose one study type
+- updates / checkbox / no validation / optional consent for announcements
+- message / textarea / no validation / optional
+
+EVIDENCE TO COMPLETE YOURSELF
+Do not claim tests were completed until you actually run them.
+- Validate all four HTML files at https://validator.w3.org/
+- Test in two browsers.
+- Record the actual tab order and confirm the links and form controls can be reached.
+- Test the skip-link requirement if you add a skip link.
+- Inspect the form submission in the browser Network panel and write down the name=value pairs.
+- Record at least 20 real test cases. Suggested coverage:
+  1. Submit with every field empty.
+  2. Submit with only name.
+  3. Submit with invalid email.
+  4. Submit with valid email.
+  5. Enter zero as student number.
+  6. Enter a negative student number.
+  7. Enter a positive student number.
+  8. Enter letters in the number field.
+  9. Leave optional date empty.
+  10. Enter a valid date.
+  11. Enter an invalid date.
+  12. Leave phone empty.
+  13. Enter a phone number.
+  14. Leave website empty.
+  15. Enter an invalid website address.
+  16. Enter a valid website address.
+  17. Do not choose a study type.
+  18. Choose Regular.
+  19. Choose Credit hours.
+  20. Check and uncheck the announcements option.
+  For each case, write the browser, actual result, and pass/fail.
+- Since this version has no CSS, do not invent measured contrast ratios. Ask your instructor how they expect the contrast evidence to be handled for an HTML-only project.
+
+REFLECTION DRAFT — EDIT THIS TO MATCH WHAT YOU ACTUALLY DID
+Semantic HTML gives meaning to the different parts of a web page. For example, header, nav, main, aside and footer identify the purpose of page regions. A screen reader can use these landmarks to help a person move around the page. Headings also create an outline, so the user can understand the page structure. A description list is useful for staff details because it connects each term with its explanation. A table is suitable for the timetable because the information is arranged in rows and columns. A form uses labels and fieldsets so users can understand what information is requested and which controls belong together. Using only div elements would not provide these meanings automatically. The browser and assistive technology would see generic containers rather than meaningful page regions.
+
+I chose to collect only information that could be useful for a basic course registration: the student's name, email address and student number. The study type is also needed to identify the student's course arrangement. Date of birth, phone number, website and the optional message are not required for the basic registration, so they are optional. The announcements checkbox lets the student choose whether they want updates. I would not ask for a home address, personal identification documents, medical details or passwords because these are not needed for a simple course registration. Collecting unnecessary personal information can create privacy and security risks. The form should ask for the minimum information needed and explain why each required field is necessary.
+
+IMPORTANT
+Replace sample dates, staff details, and timetable entries with your real course information. Check your instructor's submission instructions. The form is only an HTML example and has no server connected.

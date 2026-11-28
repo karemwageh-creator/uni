@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="500" height="214" role="img">
+  <rect width="700" height="300" fill="#ffffff" stroke="#767676" stroke-width="2"/>
+  <text x="350" y="34" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#1a1a1a">One HTML element</text>
+
+  <!-- brackets above the code -->
+  <path d="M62 100 V88 H368 V100" fill="none" stroke="#0b4fa8" stroke-width="3"/>
+  <path d="M368 100 V88 H566 V100" fill="none" stroke="#1b6b2f" stroke-width="3"/>
+  <path d="M566 100 V88 H638 V100" fill="none" stroke="#a3222a" stroke-width="3"/>
+  <text x="215" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#0b4fa8">opening tag</text>
+  <text x="467" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#1b6b2f">content</text>
+  <text x="602" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#a3222a">closing tag</text>
+
+  <!-- the code -->
+  <text x="62" y="140" textLength="36" lengthAdjust="spacingAndGlyphs" font-family="'Courier New', Courier, monospace" font-size="30" fill="#0b4fa8">&lt;p</text>
+  <text x="116" y="140" textLength="234" lengthAdjust="spacingAndGlyphs" font-family="'Courier New', Courier, monospace" font-size="30" font-weight="bold" fill="#6a1b9a">class="intro"</text>
+  <text x="350" y="140" textLength="18" lengthAdjust="spacingAndGlyphs" font-family="'Courier New', Courier, monospace" font-size="30" fill="#0b4fa8">&gt;</text>
+  <text x="368" y="140" textLength="198" lengthAdjust="spacingAndGlyphs" font-family="'Courier New', Courier, monospace" font-size="30" fill="#1b6b2f">Hello, web!</text>
+  <text x="566" y="140" textLength="72" lengthAdjust="spacingAndGlyphs" font-family="'Courier New', Courier, monospace" font-size="30" fill="#a3222a">&lt;/p&gt;</text>
+
+  <!-- bracket below the attribute -->
+  <path d="M116 156 V168 H350 V156" fill="none" stroke="#6a1b9a" stroke-width="3"/>
+  <text x="233" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#6a1b9a">attribute (name="value")</text>
+
+  <text x="350" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#1a1a1a">The browser shows only the content: Hello, web!</text>
+</svg>
