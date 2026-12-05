@@ -1,11 +1,33 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
 
-enum mo{hp=1,nm};
+template <class t, class r>
 
+class sum
+{
+public:
+   sum(t x, r f)
+   {
 
+      cout << x + f;
+   }
+};
 
-int main(){
+template <>
 
-   cout<< mo(hp);
+class sum<char, string>
+{
+
+public:
+   sum(char x, string y)
+   {
+      cout << "those are not numbers\n";
+      cout << x << y << "\n";
+   }
+};
+
+int main()
+{
+
+   sum <char,string> ob('f',"karem");
 }
