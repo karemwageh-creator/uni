@@ -1,0 +1,56 @@
+/* ==========================================================
+   tokens.css  -  Deliverable 1: the token layer
+   Every token is named for its ROLE, not its value
+   (--color-text, not --color-navy).
+   Contrast ratios were measured with the WCAG formula.
+   ========================================================== */
+
+/* Declared layer order: later layers win over earlier ones.
+   The cascade is decided by layer order alone. */
+@layer tokens, base, grid, components, utilities;
+
+@layer tokens {
+  :root {
+    /* ---------- COLOUR ---------- */
+    --color-surface:      #ffffff; /* page background */
+    --color-surface-alt:  #eef2f6; /* filled fields, quiet areas */
+
+    --color-text:         #1b2a41; /* on surface 14.44:1 | on surface-alt 12.84:1  (AA pass) */
+    --color-text-muted:   #4a5568; /* on surface  7.53:1 | on surface-alt  6.69:1  (AA pass) */
+
+    --color-action:       #0b5c7a; /* links/borders on surface 7.43:1 | on surface-alt 6.61:1 (AA pass) */
+    --color-on-action:    #ffffff; /* text on action background 7.43:1 (AA pass) */
+
+    --color-danger:       #9a2a1f; /* on surface 7.71:1 | on surface-alt 6.85:1 (AA pass) */
+    --color-on-danger:    #ffffff; /* text on danger background 7.71:1 (AA pass) */
+
+    --color-border:       #6b7686; /* on surface 4.60:1 | on surface-alt 4.09:1 (non-text needs 3:1, pass) */
+
+    /* ---------- TYPE ----------
+       Base size 1rem, ratio 1.25 (major third). */
+    --font-family:   system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --text-sm:       0.8rem;    /* 1 / 1.25   */
+    --text-base:     1rem;      /* base       */
+    --text-lg:       1.25rem;   /* 1 x 1.25   */
+    --text-xl:       1.563rem;  /* 1.25 x 1.25 */
+    --text-2xl:      1.953rem;  /* 1.563 x 1.25 */
+    --line-height:   1.5;
+    --weight-normal: 400;
+    --weight-bold:   700;
+
+    /* ---------- SPACING (one scale; utilities come from it) ---------- */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 1rem;
+    --space-4: 1.5rem;
+    --space-5: 3rem;
+
+    /* ---------- RADIUS ---------- */
+    --radius-sm: 0.25rem; /* fields */
+    --radius-md: 0.5rem;  /* buttons */
+
+    /* ---------- DURATION ---------- */
+    --duration-fast: 100ms; /* hover / press feedback */
+    --duration-base: 200ms; /* focus / state change   */
+  }
+}

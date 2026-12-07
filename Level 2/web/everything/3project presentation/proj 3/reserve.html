@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reserve a study room - University Library</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="grid.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="utilities.css">
+</head>
+<body>
+  <header class="container py-5">
+    <h1>University Library</h1>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Services</a></li>
+        <li><a href="reserve.html">Reserve a room</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2>Reserve a study room</h2>
+    <form action="#" method="post">
+      <div class="row">
+        <fieldset class="col-6">
+          <legend>Your details</legend>
+          <label class="mt-3" for="name">Full name
+            <input class="field field--outline" type="text" id="name" name="name" required>
+          </label>
+          <label class="mt-3" for="email">University email
+            <input class="field field--outline" type="email" id="email" name="email" required>
+          </label>
+        </fieldset>
+
+        <fieldset class="col-6">
+          <legend>Your booking</legend>
+          <label class="mt-3" for="building">Building
+            <input class="field field--filled" type="text" id="building" name="building" value="University Main Library" disabled>
+          </label>
+          <label class="mt-3" for="date">Date
+            <input class="field field--filled field--lg" type="date" id="date" name="date" required>
+          </label>
+          <label class="mt-3" for="people">Number of people
+            <input class="field field--filled field--sm" type="number" id="people" name="people" min="1" max="6" required>
+          </label>
+        </fieldset>
+      </div>
+
+      <div class="mt-4 mb-4">
+        <button class="button button--primary" type="submit">Reserve room</button>
+        <button class="button button--secondary" type="reset">Clear form</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

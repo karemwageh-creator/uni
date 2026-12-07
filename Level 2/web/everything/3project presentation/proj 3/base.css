@@ -1,0 +1,104 @@
+/* ==========================================================
+   base.css  -  Deliverable 2: the reboot
+   Each rule has a note: what it REPLACES in the browser's
+   user-agent stylesheet, and WHY.
+   ========================================================== */
+@layer base {
+
+  /* Replaces: UA default box-sizing: content-box.
+     Why: with border-box, width includes padding and border,
+     so the 12-column grid cannot overflow. */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  /* Replaces: UA body margin of 8px, Times serif font, line-height "normal".
+     Why: remove the unplanned margin (spacing comes from tokens),
+     use one sans-serif family, and give readable line spacing. */
+  body {
+    margin: 0;
+    font-family: var(--font-family);
+    font-size: var(--text-base);
+    line-height: var(--line-height);
+    color: var(--color-text);
+    background: var(--color-surface);
+  }
+
+  /* Replaces: UA heading margins (0.67em for h1, 0.83em for h2, etc.)
+     and sizes (2em, 1.5em, 1.17em ...).
+     Why: sizes come from our type scale; every heading gets the same
+     margin so vertical rhythm is predictable. */
+  h1, h2, h3 {
+    margin: 0 0 var(--space-3);
+    line-height: 1.2;
+  }
+  h1 { font-size: var(--text-2xl); }
+  h2 { font-size: var(--text-xl); }
+  h3 { font-size: var(--text-lg); }
+
+  /* Replaces: UA paragraph margin of 1em top and bottom (margins on both sides).
+     Why: use bottom margin only, from the spacing scale, so margins never
+     stack in two directions. */
+  p {
+    margin: 0 0 var(--space-3);
+  }
+
+  /* Replaces: UA link colours (blue #0000EE, visited purple).
+     Why: use the action colour; underline is kept so links are not
+     identified by colour alone. */
+  a {
+    color: var(--color-action);
+  }
+
+  /* Replaces: UA ul padding-left of 40px and 1em vertical margin.
+     Why: spacing comes from tokens. Applied to nav lists only (below)
+     so normal content lists keep their bullets. */
+  nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    gap: var(--space-4);
+  }
+
+  /* Replaces: UA images are inline, so they leave a gap under them and
+     can be wider than their container.
+     Why: images never overflow and sit flush. */
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Replaces: UA form controls use their own small font (about 13px)
+     and ignore the page font.
+     Why: controls should look like the rest of the page and
+     must not be tiny on phones. */
+  button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* Replaces: UA label is inline.
+     Why: a label on its own line above its control is easier to tap
+     and read on a narrow screen. */
+  label {
+    display: block;
+  }
+
+  /* Replaces: UA fieldset border, padding and min-width.
+     Why: remove the default box; legend then names the group visibly. */
+  fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+
+  /* Replaces: UA focus outline (differs per browser, sometimes faint).
+     Why: one clear focus indicator for every focusable element. */
+  :focus-visible {
+    outline: 3px solid var(--color-action);
+    outline-offset: 2px;
+  }
+}

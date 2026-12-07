@@ -1,0 +1,78 @@
+/* ==========================================================
+   components.css  -  Deliverable 4: two components
+   1. Button  (variants: primary, secondary | sizes: sm, default, lg)
+   2. Field   (variants: outline, filled    | sizes: sm, default, lg)
+   States are read from the DOM (:hover, :disabled, [aria-invalid]),
+   never from extra state classes. Layer order decides every conflict.
+   ========================================================== */
+@layer components {
+
+  /* ================= BUTTON ================= */
+  .button {
+    display: inline-block;
+    padding: var(--space-2) var(--space-3);       /* default size */
+    font-size: var(--text-base);
+    font-weight: var(--weight-bold);
+    text-decoration: none;
+    border: 2px solid var(--color-action);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: opacity var(--duration-fast);
+  }
+
+  /* Variants */
+  .button--primary {
+    background: var(--color-action);
+    color: var(--color-on-action);
+  }
+  .button--secondary {
+    background: var(--color-surface);
+    color: var(--color-action);
+  }
+
+  /* Size axis */
+  .button--sm { padding: var(--space-1) var(--space-2); font-size: var(--text-sm); }
+  .button--lg { padding: var(--space-3) var(--space-4); font-size: var(--text-lg); }
+
+  /* States (read from the DOM) */
+  .button:hover    { opacity: 0.85; }
+  .button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* ================= FIELD ================= */
+  .field {
+    display: block;
+    width: 100%;
+    margin-top: var(--space-1);                    /* gap between label and control */
+    padding: var(--space-2) var(--space-3);        /* default size */
+    font-size: var(--text-base);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--duration-base);
+  }
+
+  /* Variants */
+  .field--outline {
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+  }
+  .field--filled {
+    background: var(--color-surface-alt);
+    border: 2px solid var(--color-surface-alt);
+    border-bottom-color: var(--color-border);
+  }
+
+  /* Size axis */
+  .field--sm { padding: var(--space-1) var(--space-2); font-size: var(--text-sm); }
+  .field--lg { padding: var(--space-3) var(--space-4); font-size: var(--text-lg); }
+
+  /* States (read from the DOM) */
+  .field:disabled {
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+}

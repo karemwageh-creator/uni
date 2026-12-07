@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style Guide | Computing Department</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html">Computing Department</a>
+      <nav aria-label="Main navigation">
+        <ul class="nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="programs.html">Programs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Design documentation</p>
+      <h1>Style guide</h1>
+      <p>Shared palette, type scale, and spacing values used across the microsite.</p>
+    </section>
+
+    <section class="section">
+      <h2>Palette and measured contrast</h2>
+      <p>Every text-and-background pair used on the site, measured with the WCAG contrast formula. Normal text needs 4.5:1 for Level AA.</p>
+      <ul>
+        <li>Ink #172554 on white #FFFFFF (body text): 14.69:1, AA pass.</li>
+        <li>Ink #172554 on surface #EFF6FF (header, footer, table headings): 13.50:1, AA pass.</li>
+        <li>Primary #1D4ED8 on white (links): 6.70:1, AA pass.</li>
+        <li>Primary #1D4ED8 on surface (nav and footer links): 6.16:1, AA pass.</li>
+        <li>Accent #0F766E on white (eyebrow text, focus ring): 5.47:1, AA pass.</li>
+        <li>Accent #0F766E on surface (link hover in header and footer): 5.03:1, AA pass.</li>
+        <li>Muted #475569 on white (intro text, dates, notes, captions): 7.58:1, AA pass.</li>
+        <li>White on primary #1D4ED8 (button): 6.70:1, AA pass.</li>
+        <li>White on ink #172554 (skip link, button hover): 14.69:1, AA pass.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Type scale</h2>
+      <p>Base: 1rem (16px). Ratio: 1.25. Each step is the previous one multiplied by 1.25.</p>
+      <ul>
+        <li>Small: .8rem</li>
+        <li>Body: 1rem</li>
+        <li>Step 1 (intro text, brand, small headings): 1.25rem</li>
+        <li>Step 2: 1.5625rem</li>
+        <li>Step 3: 1.953rem</li>
+        <li>Step 4: 2.441rem</li>
+        <li>Heading 1: clamp(1.953rem, 6vw, 2.441rem)</li>
+        <li>Heading 2: clamp(1.5625rem, 4vw, 1.953rem)</li>
+        <li>Heading 3: clamp(1.25rem, 2.5vw, 1.5625rem)</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Spacing values</h2>
+      <ul>
+        <li>--space-1: .25rem</li>
+        <li>--space-2: .5rem</li>
+        <li>--space-3: .75rem</li>
+        <li>--space-4: 1rem</li>
+        <li>--space-6: 1.5rem</li>
+        <li>--space-8: 2rem</li>
+        <li>--space-12: 3rem</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <p>Computing Department</p>
+      <p><a href="index.html">Home</a></p>
+    </div>
+  </footer>
+</body>
+</html>

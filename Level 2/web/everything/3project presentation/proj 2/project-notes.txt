@@ -1,0 +1,25 @@
+PROJECT 2 — HTML AND CSS WEBSITE
+
+Website files:
+- index.html, programs.html, contact.html (the three pages)
+- style-guide.html (palette with measured contrast, type scale, spacing)
+- styles.css (one shared stylesheet with all tokens on :root)
+- documentation/project2-documentation.pdf (style guide, box and spacing audit, grid drawings, layout evidence) and its source, documentation/documentation.html
+
+Open index.html in a browser to view the site. All website implementation is HTML and CSS.
+
+What is done:
+- Tokens: palette, type scale (base 1rem, ratio 1.25), and spacing on :root; spacing is used through var(). One edit to --primary recolours all three pages (tested).
+- Skeleton placed by named areas (grid-template-areas: header, main, footer).
+- Gallery that works out its own column count; Flexbox in the header, nav, footer, news cards and learning-areas list.
+- Phone design first: base styles are for the phone and two min-width breakpoints (35rem and 41rem) add the larger layout. Each has a comment with its measurement.
+- Headings use clamp(); every photograph has srcset and sizes (checked against the rendered width); the video sits in an aspect-ratio box; no fixed page width; no style attributes.
+- The documentation PDF holds: requirements and plan, style guide, box and spacing audit, grid drawings, layout measurements, keyboard pass, defect log (4 defects found and fixed, with before and after), image candidate chosen at each width, screenshots at 320, 768, 1,400 pixels and 400% zoom, and the reflection.
+
+How the evidence was produced: Chromium 157 driven by an automation script (screenshots, Tab key presses, measured sizes). The photos and the video load from other websites and were blocked in that run.
+
+Still for you to check yourself:
+- Open the site with an internet connection and confirm the four photos load, the video plays, and the focus ring is visible inside the video player.
+- Optional: repeat one check in DevTools (box model pane, Network panel) to confirm the recorded numbers.
+- The grid drawings were drawn from the finished layout. The brief says drawings should exist before the CSS, so if your marker checks that, redraw them by hand with a date.
+- Replace department@example.edu with the real email, and confirm the department name and timetable details.

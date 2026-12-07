@@ -1,0 +1,203 @@
+PROJECT 1 — SIMPLE HTML VERSION
+No CSS is used in this project, as requested.
+
+FILES
+- index.html: home/content page
+- staff.html: staff/content page
+- schedule.html: schedule table
+- register.html: registration form
+- lab-template.txt: file used by the download link
+- html-element.svg: image used in the figure on index.html
+- book-icon.svg: decorative icon on index.html (alt="" because it adds no information)
+
+PLANS — LANDMARKS AND HEADINGS
+1) index.html
+   header: h1 Web Design and Development, named navigation
+   main
+     h2 Welcome to the Course
+     h3 Course Outcomes
+   aside
+     h2 Course information
+   footer
+
+2) staff.html
+   header: h1 Web Design and Development, named navigation
+   main
+     h2 Course Staff
+   aside
+     h2 Need help?
+   footer
+
+3) schedule.html
+   header: h1 Web Design and Development, named navigation
+   main
+     h2 Course Schedule
+   aside
+     h2 Reminder
+   footer
+
+4) register.html
+   header: h1 Web Design and Development, named navigation
+   main
+     h2 Course Registration
+   aside
+     h2 Before submitting
+   footer
+
+DEPARTURES FROM THE PLAN
+- Added a skip link as the first element on every page, so keyboard users can jump past the navigation to main.
+- Changed student_number from type=number to type=text with a pattern, because a student number is an identifier, not a quantity.
+- Replaced the hotlinked MDN image with a local file, html-element.svg, so the figure never depends on another website.
+- Added a pattern to full_name after testing found that a name made only of spaces was accepted (see defect log).
+- Added a decorative icon with alt="" and removed the placeholder wording from the pages.
+- Added a Thursday row ("No sessions") to the schedule so the colspan describes real structure.
+
+FORM FIELD TABLE
+field | control | validation | reason
+full_name | text | required, pattern .*\S.* | required because the office cannot process a registration without knowing who it is for; pattern because required alone accepts a name of only spaces
+email | email | required | the course team has no other way to contact the student; type=email checks the address shape
+student_number | text, inputmode=numeric | required, pattern [0-9]{5,10} | required because the office cannot match the registration without it; pattern because a student number is a fixed run of digits (adjust to your university's real format); text because it is an identifier, not a quantity
+birth_date | date | none | optional; not needed to register, kept only as an optional date control
+phone | tel | none | optional alternative contact; tel gives a phone keypad on mobile
+website | url | none | optional; type=url checks the address shape if one is given
+study_type | radio | required on the group | the office must know which study arrangement applies, and exactly one applies
+updates | checkbox | none | optional consent; a student who does not want announcements simply leaves it unchecked
+message | textarea | none | optional free text
+Submit registration | button type=submit | none | sends the form
+Reset form | button type=reset | none | lets the student clear every field in one step
+Help | button type=button | none | does nothing by itself (no script in this version); it is the plain button type required by the brief
+
+SAMPLE CELL (schedule.html)
+The cell "11:00-13:00" in the Tuesday row is described by two headers: the column header "Time" and the row header "Tuesday". The Room 101 cell covers both Sunday sessions, so it is described by the column header "Room" and the row header "Sunday". The "No sessions" cell spans Time, Activity and Room, so it is described by the row header "Thursday".
+
+EVIDENCE
+How these were produced: the pages were opened in Chromium 157 and driven with an automation script (typing, clicking and pressing Tab as a user would). Results are real, not typed from memory. Two items could not be done in that environment and are marked TO DO below: the W3C validator and a second browser.
+
+1. VALIDATOR
+TO DO: upload index.html, staff.html, schedule.html and register.html at https://validator.w3.org/#validate_by_upload and paste the result for each here (errors and warnings).
+Self-check I ran first (this is NOT the W3C validator):
+index | ids unique | no empty attribute values | every img has alt | one h1, one main
+staff | ids unique | no empty attribute values | every img has alt | one h1, one main
+schedule | ids unique | no empty attribute values | every img has alt | one h1, one main
+register | ids unique | no empty attribute values | every img has alt | one h1, one main
+
+2. NAME=VALUE PAIRS SENT (read from the address bar after submitting; the form uses method get and action #)
+Submission with radio Regular, announcements checked, message "Hello":
+full_name=Ali+Hassan&email=ali%40example.com&student_number=20261234&birth_date=&phone=&website=&study_type=regular&updates=announcements&message=Hello
+Submission with radio Credit hours, announcements unchecked:
+full_name=Ali+Hassan&email=ali%40example.com&student_number=20261234&birth_date=&phone=&website=&study_type=credit&message=
+What each pair means:
+full_name=Ali+Hassan | the text typed in the Full name box; the space is sent as +
+email=ali%40example.com | the email; @ is sent as %40
+student_number=20261234 | the student number, sent as text
+birth_date= | optional date left empty: the name is still sent, with an empty value
+phone= | optional phone left empty: sent with an empty value
+website= | optional website left empty: sent with an empty value
+study_type=regular | only the chosen radio button is sent, using its value
+updates=announcements | sent only when the checkbox is checked; in the second submission it is missing, because an unchecked checkbox sends nothing
+message=Hello | the textarea text
+Nothing is sent for the Reset and Help buttons or for the Submit button, because none of them has a name attribute.
+
+3. TEST CASES (Chromium 157; the last column is for the same case in a second browser, which you add)
+# | type | case | result BEFORE fixes | result AFTER fixes | verdict | second browser
+1 | Empty | All fields empty | blocked (full_name: Please fill out this field) | blocked (full_name: Please fill out this field) | Pass | ____
+2 | Empty | Only name filled | blocked (email: Please fill out this field) | blocked (email: Please fill out this field) | Pass | ____
+3 | Empty | Student number left empty | blocked (student_number: Please fill out this field) | blocked (student_number: Please fill out this field) | Pass | ____
+4 | Empty | No study type chosen | blocked (study_type: Please select one of these options) | blocked (study_type: Please select one of these options) | Pass | ____
+5 | Empty | Name is spaces only | accepted | blocked (full_name: Please match the requested format) | FAIL before, Pass after | ____
+6 | Invalid | Email "ali" (no @) | blocked (email: Please include an '@' in the email address. 'ali' is missing an '@') | blocked (email: Please include an '@' in the email address. 'ali' is missing an '@') | Pass | ____
+7 | Invalid | Email "ali@" (no domain) | blocked (email: Please enter a part following '@'. 'ali@' is incomplete) | blocked (email: Please enter a part following '@'. 'ali@' is incomplete) | Pass | ____
+8 | Boundary | Email "ali@example" (no dot) | accepted | accepted (valid under the HTML email rule) | Pass | ____
+9 | Invalid | Student number letters "abcdefgh" | blocked (student_number: Please fill out this field) | blocked (student_number: Please match the requested format) | Pass | ____
+10 | Valid | Student number 8 digits "20261234" | accepted | accepted | Pass | ____
+11 | Boundary | Student number 4 digits "1234" (one below minimum) | accepted | blocked (student_number: Please match the requested format) | FAIL before, Pass after | ____
+12 | Boundary | Student number 5 digits "12345" (minimum) | accepted | accepted | Pass | ____
+13 | Boundary | Student number 10 digits (maximum) | accepted | accepted | Pass | ____
+14 | Boundary | Student number 11 digits (one above maximum) | accepted | blocked (student_number: Please match the requested format) | FAIL before, Pass after | ____
+15 | Boundary | Student number "00123" (leading zeros) | accepted | accepted | Pass | ____
+16 | Empty | Website left empty (optional) | accepted | accepted | Pass | ____
+17 | Invalid | Website "example.com" (no https://) | blocked (website: Please enter a URL) | blocked (website: Please enter a URL) | Pass | ____
+18 | Valid | Website "https://example.com" | accepted | accepted | Pass | ____
+19 | Invalid | Phone "abc" (letters) | accepted | accepted (type=tel has no built-in check; phone is optional) | Pass | ____
+20 | Valid | Phone "01012345678" | accepted | accepted | Pass | ____
+21 | Empty | Date of birth left empty (optional) | accepted | accepted | Pass | ____
+22 | Valid | Date of birth "2005-05-17" | accepted | accepted | Pass | ____
+23 | Invalid | Date of birth set to "2026-02-30" (not a real date) | accepted | accepted (browser clears an impossible date, so the optional field is empty) | Pass | ____
+24 | Valid | Study type Credit hours | accepted | accepted | Pass | ____
+25 | Valid | Announcements checked | accepted | accepted | Pass | ____
+26 | Valid | Announcements unchecked | accepted | accepted | Pass | ____
+27 | Button | Reset form button | fields cleared | fields cleared | Pass | ____
+28 | Button | Help button (type=button) | nothing happened, no submit | nothing happened, no submit | Pass | ____
+"Before fixes" is the original form: student_number was type=number with min=1 and full_name had only required.
+
+4. DEFECT LOG
+D1 | Student number accepted 4 digits and 11 digits (cases 11 and 14) | cause: type=number with min=1 accepts any positive number | fix: type=text, inputmode=numeric, pattern [0-9]{5,10} | after: both blocked, 5 and 10 digits still accepted
+D2 | A full name of only spaces was accepted (case 5) | cause: required counts spaces as a value | fix: pattern .*\S.* on full_name | after: blocked with "Please match the requested format"
+D3 (not fixed, by design) | Phone "abc" accepted (case 19) | cause: type=tel has no built-in check and phone is optional | to fix it would take a pattern for the local phone format
+
+5. TAB ORDER (recorded with the Tab key; every stop is a link or form control, in the same order as the page)
+index.html: a "Skip to main content" > a "Home page" > a "Course staff page" > a "Course schedule page" > a "Course registration page" > a "Jump to the course outcomes" > a "Read the MDN HTML guide" > a "Download the lab report template (TXT, u" > a "Read the course staff information" > a "weekly course schedule" > a "Email the course team"
+staff.html: a "Skip to main content" > a "Home page" > a "Course staff page" > a "Course schedule page" > a "Course registration page" > a "Email the course instructor" > a "Email the teaching assistant" > a "Open the course registration form" > a "Email the course team"
+schedule.html: a "Skip to main content" > a "Home page" > a "Course staff page" > a "Course schedule page" > a "Course registration page" > a "Email the course team"
+register.html: a "Skip to main content" > a "Home page" > a "Course staff page" > a "Course schedule page" > a "Course registration page" > input[text] "Full name:" > input[email] "Email address:" > input[text] "Student number:" > input[date] "Date of birth:" (4 Tab stops: month, day, year, calendar button) > input[tel] "Phone number:" > input[url] "Website (optional):" > input[radio] "Regular" > input[checkbox] "Send me course announcements" > textarea "Message (optional):" > button "Submit registration" > button "Reset form" > button "Help" > a "Email the course team"
+
+6. SKIP LINK (Tab once, press Enter, Tab again)
+index.html | first Tab stop: a "Skip to main content" | after Enter the address ends #main-content | next Tab goes to a "Jump to the course outcomes" | Pass
+staff.html | first Tab stop: a "Skip to main content" | after Enter the address ends #main-content | next Tab goes to a "Email the course instructor" | Pass
+schedule.html | first Tab stop: a "Skip to main content" | after Enter the address ends #main-content | next Tab goes to a "Email the course team" | Pass
+register.html | first Tab stop: a "Skip to main content" | after Enter the address ends #main-content | next Tab goes to input[text] "Full name:" | Pass
+
+7. LANDMARKS AND HEADINGS AS A SCREEN READER ANNOUNCES THEM (from the Chromium accessibility tree)
+index.html
+  banner
+  heading "Web Design and Development" [level=1]
+  navigation "Main navigation"
+  main
+  heading "Welcome to the Course" [level=2]
+  heading "Course Outcomes" [level=3]
+  complementary
+  heading "Course information" [level=2]
+  contentinfo
+
+staff.html
+  banner
+  heading "Web Design and Development" [level=1]
+  navigation "Main navigation"
+  main
+  heading "Course Staff" [level=2]
+  complementary
+  heading "Need help?" [level=2]
+  contentinfo
+
+schedule.html
+  banner
+  heading "Web Design and Development" [level=1]
+  navigation "Main navigation"
+  main
+  heading "Course Schedule" [level=2]
+  complementary
+  heading "Reminder" [level=2]
+  contentinfo
+
+register.html
+  banner
+  heading "Web Design and Development" [level=1]
+  navigation "Main navigation"
+  main
+  heading "Course Registration" [level=2]
+  complementary
+  heading "Before submitting" [level=2]
+  contentinfo
+
+8. CONTRAST (colours read from the browser; AA needs 4.5:1 for normal text)
+text | colour | background | ratio | AA verdict
+body text | rgb(0, 0, 0) | white | 21.0:1 | pass
+unvisited link | rgb(0, 0, 238) | white | 9.4:1 | pass
+visited link | #551A8B (browser default; scripts cannot read it) | white | 11.0:1 | pass
+
+REFLECTION
+Semantic markup gave me things a pile of div elements could not. The accessibility tree I listed for each page shows a banner, a navigation called "Main navigation", a main, a complementary and a contentinfo, so a screen reader user can jump straight to the content instead of listening to the menu on every page. The skip link test proved it: on all four pages the first Tab stop is the skip link, and after pressing Enter the next Tab lands on the first control inside main, such as "Full name" on the registration page. Writing the heading outline also showed me that the h1 is the same site title on every page, so the h2 is the heading that tells a visitor where they are. The Tab test also showed me something I did not expect: the native date field takes four Tab stops (month, day, year and the calendar button).
+
+Testing was the most useful part. Running 28 cases found two real defects. The student number was type=number with min=1, so 4 digits and 11 digits were both accepted; a pattern on a text field fixed it. A name made of spaces passed the required attribute, so I added a pattern for that too. Both are logged with before and after results. Some limits remain: the phone field accepts letters because type=tel has no built-in check, and browser validation is not security, so a real server would have to check everything again. In a next version I would also stop sending empty optional fields such as birth_date, which the Network record showed are submitted as empty values.
+
+The second half is the data I chose not to collect. The form asks only for name, email, student number and study type, because the office needs those to register someone. I did not ask for a home address, an identity document number, medical details or a password. A leaked home address could let someone find where a student lives. Date of birth and phone are on the form because the brief asks for those input types, but they are optional, and in a real course I would remove date of birth, because a leaked birth date together with a name helps identity theft. The announcements box starts unchecked so nobody is signed up without choosing.

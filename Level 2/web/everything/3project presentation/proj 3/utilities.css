@@ -1,0 +1,10 @@
+/* ==========================================================
+   utilities.css  -  Deliverable 4: four utilities
+   Each one is a single value taken from the spacing scale.
+   ========================================================== */
+@layer utilities {
+  .mt-3 { margin-top: var(--space-3); }
+  .mt-4 { margin-top: var(--space-4); }
+  .mb-4 { margin-bottom: var(--space-4); }
+  .py-5 { padding-block: var(--space-5); }
+}
