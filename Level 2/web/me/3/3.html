@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration Form</title>
+</head>
+<body>
+
+  <form action="thanku.html" method="get">
+    <fieldset>
+      <legend style="text-align: center; color:brown;">Registration Personal Data</legend>
+
+      
+      <input type="hidden" name="user_id" value="1001">
+
+      <table cellpadding="8" cellspacing="0">
+        
+        <tr>
+          <td><label for="fname">First Name:</label></td>
+          <td>
+            <input type="text" id="fname" name="first_name"
+                   pattern="[A-Za-z]+"
+                   title="First name must contain letters only (A-Z, a-z)."
+                   required>
+          </td>
+        </tr>
+
+        
+        <tr>
+          <td><label for="lname">Last Name:</label></td>
+          <td>
+            <input type="text" id="lname" name="last_name"
+                   pattern="[A-Za-z]+"
+                   title="Last name must contain letters only (A-Z, a-z)."
+                   required>
+          </td>
+        </tr>
+
+        
+        <tr>
+          <td><label for="email">Email:</label></td>
+          <td>
+            <input type="email" id="email" name="email"
+                   pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+                   title="Please enter a valid email address (e.g., user@example.com)."
+                   required>
+          </td>
+        </tr>
+
+        
+        <tr>
+          <td><label for="password">Password:</label></td>
+          <td>
+            <input type="password" id="password" name="password"
+                   pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}"
+                   title="Must be at least 8 characters and include 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character."
+                   required>
+          </td>
+        </tr>
+
+        
+        <tr>
+          <td><label for="repeat_password">Repeat Password:</label></td>
+          <td>
+            <input type="password" id="repeat_password" name="repeat_password"
+                   pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}"
+                   title="Must be at least 8 characters and include 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character."
+                   required>
+          </td>
+        </tr>
+
+        
+        <tr>
+          <td><label for="picture">User Picture:</label></td>
+          <td>
+            <input type="file" id="picture" name="user_picture" accept="image/*">
+          </td>
+        </tr>
+
+        
+        <tr>
+          <td>Gender:</td>
+          <td>
+            <input type="radio" id="male" name="gender" value="male" required>
+            <label for="male">Male</label>
+            <input type="radio" id="female" name="gender" value="female">
+            <label for="female">Female</label>
+          </td>
+        </tr>
+
+        
+        <tr>
+          <td><label for="faculty">Faculty:</label></td>
+          <td>
+            <select id="faculty" name="faculty" required>
+              <option value="">-- Select Faculty --</option>
+              <option value="cs" selected>Computer Science</option>
+              <option value="se">Software Engineering</option>
+              <option value="is">Information Systems</option>
+              <option value="it">Information Technology</option>
+              <option value="eng">Engineering</option>
+            </select>
+          </td>
+        </tr>
+
+        
+        <tr>
+          <td valign="top">Interests:</td>
+          <td>
+            <input type="checkbox" id="swimming" name="interests" value="swimming">
+            <label for="swimming">Swimming</label><br>
+
+            <input type="checkbox" id="reading" name="interests" value="reading">
+            <label for="reading">Reading</label><br>
+
+            <input type="checkbox" id="programming" name="interests" value="programming">
+            <label for="programming">Programming</label><br>
+
+            <input type="checkbox" id="football" name="interests" value="playing_football">
+            <label for="football">Playing Football</label>
+          </td>
+        </tr>
+
+    
+        <tr>
+          <td valign="top"><label for="about">About you:</label></td>
+          <td>
+            <textarea id="about" name="about" rows="4" cols="30" placeholder="Write something about yourself..."></textarea>
+          </td>
+        </tr>
+
+        
+        <tr>
+          <td><label for="phone">Phone Number:</label></td>
+          <td>
+            <input type="tel" id="phone" name="phone"
+                   placeholder="01012345678"
+                   pattern="01[0125][0-9]{8}"
+                   title="Must be an 11-digit Egyptian mobile number starting with 010, 011, 012, or 015."
+                   required>
+          </td>
+        </tr>
+
+    
+        <tr>
+          <td><label for="gpa">GPA:</label></td>
+          <td>
+            <input type="number" id="gpa" name="gpa"
+                   min="0.0" max="4.0" step="0.1"
+                   placeholder="0.0 - 4.0"
+                   required>
+          </td>
+        </tr>
+
+        
+        <tr>
+          <td><label for="dob">Date of Birth:</label></td>
+          <td>
+            <input type="date" id="dob" name="dob" required>
+          </td>
+        </tr>
+
+        
+        <tr>
+          <td></td>
+          <td>
+            <input type="checkbox" id="terms" name="terms" required>
+            <label for="terms">
+              I agreed to the <a href="terms.html" target="_blank">terms and conditions</a>
+            </label>
+          </td>
+        </tr>
+
+        
+        <tr>
+          <td></td>
+          <td>
+            <input type="submit" value="Submit">
+            <input type="reset" value="Reset">
+          </td>
+        </tr>
+      </table>
+    </fieldset>
+  </form>
+
+</body>
+</html>
