@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro Timer</title>
+</head>
+<body>
+  <header>
+    <h1>Pomodoro Timer</h1>
+    <nav aria-label="App Navigation">
+      <a id="viewer-link" href="Session History/sessions.html" target="_blank" rel="noopener noreferrer">
+        View Session History (opens in new tab)
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="storage-warning" role="alert" hidden></div>
+    <p id="feedback-message" role="status" hidden></p>
+
+    <section aria-labelledby="style-heading">
+      <h2 id="style-heading">Timer Display Style</h2>
+      <fieldset>
+        <legend>Choose display style</legend>
+        <label>
+          <input type="radio" name="ui-style" value="circular" checked>
+          Circular
+        </label>
+        <label>
+          <input type="radio" name="ui-style" value="seven-segment">
+          Seven-segment
+        </label>
+      </fieldset>
+    </section>
+
+    <section aria-labelledby="mode-heading">
+      <h2 id="mode-heading">Work Mode</h2>
+      <fieldset>
+        <legend>Select mode</legend>
+        <label>
+          <input type="radio" name="work-mode" value="standard" checked>
+          Standard (50 min work / 10 min break)
+        </label>
+        <label>
+          <input type="radio" name="work-mode" value="quick">
+          Quick (25 min work / 5 min break)
+        </label>
+        <label>
+          <input type="radio" name="work-mode" value="custom">
+          Custom (HH:MM)
+        </label>
+      </fieldset>
+
+      <fieldset id="custom-mode-fields" hidden>
+        <legend>Custom Durations (HH:MM)</legend>
+        <label for="custom-work-input">Work duration (HH:MM):</label>
+        <input
+          id="custom-work-input"
+          type="text"
+          inputmode="numeric"
+          placeholder="00:50"
+          value="00:50"
+          aria-describedby="mode-error"
+        >
+        <label for="custom-break-input">Break duration (HH:MM):</label>
+        <input
+          id="custom-break-input"
+          type="text"
+          inputmode="numeric"
+          placeholder="00:10"
+          value="00:10"
+          aria-describedby="mode-error"
+        >
+      </fieldset>
+
+      <p id="mode-lock-note" hidden>Mode is locked while a cycle is in progress.</p>
+      <p id="mode-error" role="alert" hidden></p>
+    </section>
+
+    <section aria-labelledby="timer-heading">
+      <h2 id="timer-heading">Countdown</h2>
+      <p id="phase-status" role="status">Standard — Ready (Work)</p>
+
+      <div id="circular-display" role="timer" aria-live="off">
+        <svg viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Circular countdown timer">
+          <circle
+            cx="110"
+            cy="110"
+            r="92"
+            fill="none"
+            stroke="#e0e0e0"
+            stroke-width="14"
+          ></circle>
+          <circle
+            id="circular-progress"
+            cx="110"
+            cy="110"
+            r="92"
+            fill="none"
+            stroke="#111111"
+            stroke-width="14"
+            stroke-linecap="round"
+            transform="rotate(-90 110 110)"
+          ></circle>
+          <text
+            id="circular-time-text"
+            x="110"
+            y="120"
+            text-anchor="middle"
+            font-family="monospace"
+            font-size="34"
+            fill="#111111"
+          >50:00</text>
+        </svg>
+      </div>
+
+      <div id="seven-segment-display" role="timer" aria-live="off" hidden>
+        <svg id="seven-segment-svg" role="img" aria-label="Seven-segment countdown timer"></svg>
+      </div>
+    </section>
+
+    <section aria-labelledby="controls-heading">
+      <h2 id="controls-heading">Controls</h2>
+      <div>
+        <button id="start-btn" type="button">Start</button>
+        <button id="pause-btn" type="button" disabled>Pause</button>
+        <button id="reset-btn" type="button" disabled>Reset</button>
+        <button id="end-cycle-btn" type="button" disabled>End Cycle</button>
+        <button id="end-session-btn" type="button" disabled>End Session</button>
+      </div>
+    </section>
+
+    <section id="end-cycle-prompt" aria-labelledby="end-cycle-heading" hidden>
+      <h2 id="end-cycle-heading">End Cycle Early</h2>
+      <p>Choose how to end the current cycle:</p>
+      <div>
+        <button id="end-cycle-completely-btn" type="button">End cycle completely</button>
+        <button id="skip-to-break-btn" type="button">Skip to break</button>
+        <button id="cancel-end-cycle-btn" type="button">Cancel</button>
+      </div>
+    </section>
+
+    <section id="continue-prompt" aria-labelledby="continue-heading" hidden>
+      <h2 id="continue-heading">Cycle Complete</h2>
+      <p>Continue the session with another cycle?</p>
+      <div>
+        <button id="continue-yes-btn" type="button">Yes</button>
+        <button id="continue-no-btn" type="button">No</button>
+      </div>
+    </section>
+
+    <section id="description-prompt" aria-labelledby="description-heading" hidden>
+      <h2 id="description-heading">End Session</h2>
+      <p id="session-summary"></p>
+      <form id="description-form" novalidate>
+        <div>
+          <label for="session-description">What did you work on? (required)</label>
+        </div>
+        <div>
+          <textarea
+            id="session-description"
+            name="description"
+            rows="4"
+            cols="40"
+            required
+          ></textarea>
+        </div>
+        <p id="description-error" role="alert" hidden></p>
+        <div>
+          <button id="save-session-btn" type="submit">Save Session</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

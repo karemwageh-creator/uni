@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Goals - Pomodoro</title>
+    <style>
+        :root {
+            --header-color: #243b6b;
+            --white: #ffffff;
+            --text-color: #1e293b;
+            --bg-color: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        header {
+            background-color: var(--header-color);
+            color: var(--white);
+            padding: 14px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            margin: 20px 16px 14px;
+            font-size: 28px;
+        }
+
+        .goal-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 0 16px 16px;
+        }
+
+        .goal-form input,
+        .goal-form select {
+            padding: 10px 14px;
+            border: 1px solid rgba(36, 59, 107, 0.25);
+            border-radius: 8px;
+            background-color: var(--white);
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .goal-form input {
+            flex: 1 1 260px;
+            max-width: 400px;
+        }
+
+        .add-goal-btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--header-color);
+            color: var(--white);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .history-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0 16px;
+        }
+
+        .clear-history-btn,
+        .sort-order-btn {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background-color: var(--white);
+            color: var(--text-color);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        #goals-summary {
+            margin: 14px 16px 0;
+            font-weight: bold;
+        }
+
+        #goals-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding: 16px;
+        }
+
+        .goal-card {
+            background-color: var(--white);
+            border: 1px solid #cbd5e1;
+            border-top: 4px solid var(--header-color);
+            border-radius: 10px;
+            padding: 16px;
+            width: 280px;
+            text-align: center;
+        }
+
+        .goal-card.completed {
+            border-top-color: #2e8b57;
+            background-color: #f4fbf7;
+        }
+
+        .goal-card.completed h3 {
+            text-decoration: line-through;
+            opacity: 0.75;
+        }
+
+        .goal-day-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            background-color: #e6effa;
+            color: var(--header-color);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .goal-card-actions {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .goal-card-actions button {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-done {
+            border: 1px solid #2e8b57;
+            background: #f0faf4;
+            color: #2e8b57;
+        }
+
+        .btn-edit {
+            border: 1px solid #345c96;
+            background: #f0f6fc;
+            color: var(--header-color);
+        }
+
+        .card-delete-btn {
+            border: 1px solid #dc2626;
+            background: #fef2f2;
+            color: #dc2626;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">🍅 Pomodoro</div>
+        <nav> 
+            <a href="#goal-form">Home</a> <a href="#goal-form">Support</a> 
+            <a href="#goal-form">To Do List</a> 
+            <a href="#goals-list">Weekly Goals</a> <a href="#goals-summary">History</a> 
+        </nav>
+    </header>
+    <h1>Weekly Goals</h1>
+    <form id="goal-form" class="goal-form"> <input type="text" id="goal-input"
+            placeholder="e.g., Study Computer Science..." required> <select id="goal-day">
+            <option value="General">Any Day (General)</option>
+            <option value="Saturday">Saturday</option>
+            <option value="Sunday">Sunday</option>
+            <option value="Monday">Monday</option>
+            <option value="Tuesday">Tuesday</option>
+            <option value="Wednesday">Wednesday</option>
+            <option value="Thursday">Thursday</option>
+            <option value="Friday">Friday</option>
+        </select> <button type="submit" class="add-goal-btn">Add Goal</button> </form>
+    <div class="history-controls"> <button id="clear-goals-btn" class="clear-history-btn" type="button">Delete All
+            Goals</button> <button id="filter-goals-btn" class="sort-order-btn" type="button">Filter: All</button>
+    </div>
+    <p id="goals-summary"></p>
+    <div id="goals-list"></div>
+    <script>     const GOALS_KEY = "pomodoro:weeklyGoals"; const FILTERS = ["all", "pending", "completed"]; const FILTER_LABELS = { all: "Filter: All", pending: "Filter: In Progress", completed: "Filter: Completed" }; let filterMode = "all"; const getGoals = () => JSON.parse(localStorage.getItem(GOALS_KEY) || "[]"); const saveGoals = (goals) => { localStorage.setItem(GOALS_KEY, JSON.stringify(goals)); renderGoals(); }; function escapeHtml(text) { const div = document.createElement("div"); div.textContent = text; return div.innerHTML; } function addGoal(e) { e.preventDefault(); const input = document.getElementById("goal-input"); const title = input.value.trim(); if (!title) return; const goals = getGoals(); goals.push({ id: "goal-" + Date.now(), title, day: document.getElementById("goal-day").value, completed: false }); input.value = ""; saveGoals(goals); } function updateGoal(id, action) { let goals = getGoals(); if (action === "toggle") { goals = goals.map(g => g.id === id ? { ...g, completed: !g.completed } : g); } else if (action === "edit") { const goal = goals.find(g => g.id === id); if (!goal) return; const newTitle = prompt("Edit your goal:", goal.title); if (newTitle && newTitle.trim()) { goals = goals.map(g => g.id === id ? { ...g, title: newTitle.trim() } : g); } } else if (action === "delete") { goals = goals.filter(g => g.id !== id); } saveGoals(goals); } function renderGoals() { const list = document.getElementById("goals-list"); const allGoals = getGoals(); const doneCount = allGoals.filter(g => g.completed).length; document.getElementById("goals-summary").textContent = `Total Goals: ${allGoals.length} | Completed: ${doneCount} | Remaining: ${allGoals.length - doneCount}`; const visibleGoals = allGoals.filter(g => filterMode === "all" || (filterMode === "completed" ? g.completed : !g.completed)); if (!visibleGoals.length) { list.innerHTML = "<p><strong>No weekly goals found...</strong><br>Add a goal above to get started!</p>"; return; } list.innerHTML = visibleGoals.map(g => `         <div class="goal-card ${g.completed ? "completed" : ""}">           <span class="goal-day-badge">${escapeHtml(g.day)}</span>           <h3>${escapeHtml(g.title)}</h3>           <p>Status: ${g.completed ? "Completed ✅" : "In Progress ⏳"}</p>           <div class="goal-card-actions">             <button type="button" class="btn-done" onclick="updateGoal('${g.id}', 'toggle')">${g.completed ? "Undo" : "Done"}</button>             <button type="button" class="btn-edit" onclick="updateGoal('${g.id}', 'edit')">Edit</button>             <button type="button" class="card-delete-btn" onclick="updateGoal('${g.id}', 'delete')">Delete</button>           </div>         </div>       `).join(""); } document.getElementById("goal-form").addEventListener("submit", addGoal); document.getElementById("clear-goals-btn").addEventListener("click", () => { if (confirm("Delete all weekly goals?")) saveGoals([]); }); document.getElementById("filter-goals-btn").addEventListener("click", (e) => { filterMode = FILTERS[(FILTERS.indexOf(filterMode) + 1) % FILTERS.length]; e.target.textContent = FILTER_LABELS[filterMode]; renderGoals(); }); renderGoals();   </script>
+</body>
+
+</html>
