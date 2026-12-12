@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Create Account</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <section class="welcome-panel">
+      <div class="welcome-content">
+        <span class="logo">WELCOME</span>
+        <h1>Your next chapter starts here.</h1>
+        <p>Create an account or log in to continue.</p>
+      </div>
+    </section>
+
+    <section class="form-panel">
+      <div class="form-wrap">
+        <div class="tabs" role="tablist" aria-label="Account options">
+          <button class="tab active" id="loginTab" type="button" role="tab"
+                  aria-selected="true" aria-controls="loginForm">Log In</button>
+          <button class="tab" id="signupTab" type="button" role="tab"
+                  aria-selected="false" aria-controls="signupForm">Create Account</button>
+        </div>
+
+        <form id="loginForm" class="account-form" novalidate>
+          <h2>Welcome back</h2>
+          <p class="subtitle">Please enter your details to log in.</p>
+
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required minlength="6">
+
+          <button class="submit-btn" type="submit">Log In</button>
+          <p class="switch-text">Don't have an account?
+            <button class="text-button" id="showSignup" type="button">Create one</button>
+          </p>
+        </form>
+
+        <form id="signupForm" class="account-form hidden" novalidate>
+          <h2>Create your account</h2>
+          <p class="subtitle">It only takes a moment to get started.</p>
+
+          <label for="fullName">Full name</label>
+          <input id="fullName" type="text" placeholder="Your name" autocomplete="name" required minlength="2">
+
+          <label for="signupEmail">Email address</label>
+          <input id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+
+          <label for="signupPassword">Password</label>
+          <input id="signupPassword" type="password" placeholder="At least 6 characters" autocomplete="new-password" required minlength="6">
+
+          <label for="confirmPassword">Confirm password</label>
+          <input id="confirmPassword" type="password" placeholder="Enter your password again" autocomplete="new-password" required minlength="6">
+
+          <button class="submit-btn" type="submit">Create Account</button>
+          <p class="switch-text">Already have an account?
+            <button class="text-button" id="showLogin" type="button">Log in</button>
+          </p>
+        </form>
+
+        <p id="message" class="message" aria-live="polite"></p>
+        <p class="demo-note">Local browser storage is used for this account demo.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

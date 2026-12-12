@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The ultimate</title>
+  <link rel="stylesheet" href="n2sha.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">🍅 Pomodoro</div>
+    <nav aria-label="Main Navigation">
+      <a href="../pomo-page/pomodoro.html">Pomodoro</a>
+      <a href="../todo/To do list.html">To Do List</a>
+      <a href="../weekly.html">Weekly Goals</a>
+      <a href="../Session-History/sessions.html">History</a>
+      
+      
+    </nav>
+  </header>
+
+  <main class="timer-page">
+    <section class="timer-card" aria-label="Pomodoro Focus Timer">
+      <!-- Duration Setup -->
+      <div class="timer-setup">
+        <div class="setup-field">
+          <label for="session-mins-input">Session Time (min)</label>
+          <input type="number" id="session-mins-input" min="1" max="240" value="50">
+        </div>
+        <div class="setup-field">
+          <label for="break-pool-input">Allowed Break Time (min)</label>
+          <input type="number" id="break-pool-input" min="0" max="120" value="15">
+        </div>
+      </div>
+
+      <!-- 60% Circle Progress Gauge -->
+      <div class="arc-container">
+        <svg class="arc-svg" viewBox="0 0 260 220" role="img" aria-label="Session progress arc">
+          <!-- Track (60% of circle = 216 degrees) -->
+          <circle
+            class="arc-track"
+            cx="130"
+            cy="130"
+            r="100"
+            pathLength="100"
+            stroke-dasharray="60 100"
+            transform="rotate(162 130 130)"
+          />
+          <!-- Active Progress -->
+          <circle
+            id="arc-progress"
+            class="arc-progress"
+            cx="130"
+            cy="130"
+            r="100"
+            pathLength="100"
+            stroke-dasharray="60 100"
+            stroke-dashoffset="0"
+            transform="rotate(162 130 130)"
+          />
+        </svg>
+
+        <div class="arc-center-text">
+          <span id="phase-badge" class="phase-badge">READY</span>
+          <div id="time-display" class="time-display" role="timer" aria-live="off">50:00</div>
+          <p id="break-remaining-text" class="break-remaining-text">
+            Allowed Break Left: <strong>15 min</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- Main Controls -->
+      <div class="timer-controls">
+        <button id="start-pause-btn" class="timer-btn timer-btn--primary" type="button">Start Session</button>
+        <button id="break-btn" class="timer-btn timer-btn--break" type="button" disabled>Take Break</button>
+        <button id="finish-btn" class="timer-btn timer-btn--secondary" type="button" disabled>Finish & Save</button>
+        <button id="reset-btn" class="timer-btn timer-btn--danger" type="button">Reset</button>
+      </div>
+
+      <!-- Cached Break Logs for Active Session -->
+      <div id="break-logs-box" class="break-logs-box hidden" aria-live="polite">
+        <h2>Breaks Taken This Session</h2>
+        <ul id="break-logs-list"></ul>
+      </div>
+
+      <p class="keyboard-guide">
+        Keyboard Shortcuts: <kbd>Space</kbd> Start/Pause · <kbd>B</kbd> Take Break · <kbd>R</kbd> Reset
+      </p>
+    </section>
+  </main>
+
+  <footer>
+  <p>
+    Pomodoro Study Tracker &copy; 2026 |
+   <a href="../support/html/support.html">Support</a> |
+    <a href="../review-page/Review.html">3gbak?</a>
+  </p>
+</footer>
+
+
+  <!-- Modal 1: Take Break (Choose break time + write what you did before break) -->
+  <div id="break-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="break-modal-title">
+    <div class="modal-box">
+      <h2 id="break-modal-title">Take a Break</h2>
+      <p id="break-modal-info" class="modal-subtitle">Remaining allowed break time: 15 min</p>
+
+      <form id="break-form">
+        <div class="modal-field">
+          <label for="break-choice-input">Break duration (minutes):</label>
+          <input type="number" id="break-choice-input" min="1" max="15" value="5" required>
+        </div>
+
+        <div class="modal-field">
+          <label for="before-break-note">What have you done before this break?</label>
+          <textarea id="before-break-note" rows="3" placeholder="Write what you accomplished so far..." required></textarea>
+        </div>
+
+        <div class="modal-buttons">
+          <button type="button" id="cancel-break-btn" class="timer-btn timer-btn--secondary">Cancel</button>
+          <button type="submit" class="timer-btn timer-btn--break">Start Break</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Session Done (Write overall accomplishments & save to history) -->
+  <div id="finish-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="finish-modal-title">
+    <div class="modal-box">
+      <h2 id="finish-modal-title">Session Complete!</h2>
+      <p class="modal-subtitle">Write what you have done overall to save this session to History.</p>
+
+      <form id="finish-form">
+        <div class="modal-field">
+          <label for="overall-done-note">Overall Session Summary:</label>
+          <textarea id="overall-done-note" rows="4" placeholder="e.g., Completed C++ STL practice and reviewed database normalization..." required></textarea>
+        </div>
+
+        <div class="modal-buttons">
+          <button type="submit" class="timer-btn timer-btn--primary">Save to History</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="a11y-announcer" class="sr-only" aria-live="assertive"></div>
+
+  <script src="fzlka.js" defer></script>
+</body>
+</html>

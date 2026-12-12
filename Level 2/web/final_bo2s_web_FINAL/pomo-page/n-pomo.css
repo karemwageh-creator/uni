@@ -1,0 +1,416 @@
+/* ===================================================
+   POMODORO TIMER CSS (Matches main.css design system)
+   =================================================== */
+
+:root {
+  /* ----- Colors from main.css ----- */
+  --bg-color: lightblue;
+  --header-color: #345c96;
+  --header-hover: #274878;
+  --footer-color: #333333;
+  --text-color: #243b6b;
+  --white: #ffffff;
+  --surface-alt: #f4f8fc;
+  --border-color: #cbd5e1;
+  --danger-color: #c93b3b;
+  --danger-hover: #ad2f2f;
+  --success-color: #15803d;
+
+  /* ----- Fonts (10) ----- */
+  --font-1: Arial, Helvetica, sans-serif;
+  --font-2: Verdana, Geneva, sans-serif;
+  --font-3: Tahoma, sans-serif;
+  --font-4: "Trebuchet MS", sans-serif;
+  --font-5: "Segoe UI", sans-serif;
+  --font-6: Georgia, serif;
+  --font-7: "Times New Roman", Times, serif;
+  --font-8: Palatino, "Palatino Linotype", serif;
+  --font-9: "Courier New", monospace;
+  --font-10: Impact, sans-serif;
+
+  /* ----- Text sizes (10) ----- */
+  --text-1: 12px;
+  --text-2: 14px;
+  --text-3: 16px;
+  --text-4: 18px;
+  --text-5: 20px;
+  --text-6: 24px;
+  --text-7: 28px;
+  --text-8: 32px;
+  --text-9: 40px;
+  --text-10: 48px;
+
+  /* ----- Space sizes (10) ----- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-1);
+  font-size: var(--text-3);
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 3px solid var(--header-color);
+  outline-offset: 2px;
+}
+
+/* ----- Header (Matches main.css) ----- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  background-color: var(--header-color);
+  color: var(--white);
+}
+
+header h1 {
+  margin: 0;
+  font-size: var(--text-6);
+  font-weight: bold;
+  text-indent: 0;
+}
+
+header nav a {
+  margin-left: var(--space-5);
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+header nav a:hover {
+  text-decoration: underline;
+}
+
+
+/* -------- Footer ------ */
+footer a {
+  margin: 0 var(--space-2);
+  color: lightgray;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+/* ----- Main Layout Grid ----- */
+main {
+  max-width: 960px;
+  margin: var(--space-6) auto;
+  padding: 0 var(--space-4) var(--space-8);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  main {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  /* Full-width banners & active countdown/controls */
+  #storage-warning,
+  #feedback-message,
+  section[aria-labelledby="timer-heading"],
+  section[aria-labelledby="controls-heading"],
+  #end-cycle-prompt,
+  #continue-prompt,
+  #description-prompt {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ----- Alerts & Status Messages ----- */
+#storage-warning,
+#mode-error,
+#description-error {
+  padding: var(--space-3) var(--space-4);
+  border-radius: 8px;
+  background-color: #fff5f5;
+  border: 1px solid rgba(201, 59, 59, 0.4);
+  color: var(--danger-color);
+  font-weight: bold;
+  font-size: var(--text-2);
+}
+
+#feedback-message {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: 8px;
+  background-color: var(--white);
+  border-left: 4px solid var(--success-color);
+  color: var(--success-color);
+  font-weight: bold;
+  font-size: var(--text-2);
+}
+
+#mode-lock-note {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-2);
+  font-style: italic;
+  color: var(--header-color);
+}
+
+/* ----- Cards (Matches #history-list > div in main.css) ----- */
+main > section {
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  border-top: 4px solid var(--header-color);
+  border-radius: 10px;
+  padding: var(--space-5);
+  box-shadow: 0 6px 18px rgba(36, 59, 107, 0.08);
+}
+
+main > section h2 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-5);
+  color: var(--header-color);
+}
+
+/* ----- Fieldsets & Radio Options ----- */
+fieldset {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: var(--space-3) var(--space-4);
+  margin: 0;
+  background-color: var(--surface-alt);
+}
+
+legend {
+  padding: 0 var(--space-2);
+  font-size: var(--text-2);
+  font-weight: bold;
+  color: var(--header-color);
+}
+
+fieldset label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+  cursor: pointer;
+  font-size: var(--text-2);
+  font-weight: 600;
+}
+
+input[type="radio"] {
+  accent-color: var(--header-color);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Custom HH:MM Inputs */
+#custom-mode-fields {
+  margin-top: var(--space-3);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+}
+
+#custom-mode-fields label {
+  display: block;
+  padding: 0;
+  margin-top: var(--space-1);
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--white);
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: var(--text-3);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+/* ----- Countdown Display Section ----- */
+section[aria-labelledby="timer-heading"] {
+  text-align: center;
+}
+
+#phase-status {
+  display: inline-block;
+  margin: 0 0 var(--space-4);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border-color);
+  color: var(--header-color);
+  font-weight: bold;
+  font-size: var(--text-2);
+}
+
+#circular-display,
+#seven-segment-display {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: var(--space-2) auto;
+}
+
+/* Match SVG stroke & text colors with site palette */
+#circular-display circle:first-child {
+  stroke: #dce7f5;
+}
+
+#circular-progress {
+  stroke: var(--header-color);
+  transition: stroke-dashoffset 0.3s linear, stroke 0.25s ease;
+}
+
+#circular-time-text {
+  fill: var(--text-color);
+  font-family: var(--font-9);
+  font-weight: bold;
+}
+
+#seven-segment-svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ----- Controls & Buttons (Matches main.css buttons) ----- */
+section[aria-labelledby="controls-heading"] {
+  text-align: center;
+}
+
+section[aria-labelledby="controls-heading"] > div,
+#end-cycle-prompt > div,
+#continue-prompt > div,
+#description-form > div:last-child {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+button {
+  padding: 10px 16px;
+  border: 1px solid rgba(36, 59, 107, 0.25);
+  border-radius: 8px;
+  background-color: var(--white);
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: var(--text-2);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+  background-color: var(--surface-alt);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(36, 59, 107, 0.15);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Primary action buttons (#345c96) */
+#start-btn,
+#continue-yes-btn,
+#save-session-btn {
+  border: none;
+  background-color: var(--header-color);
+  color: var(--white);
+}
+
+#start-btn:hover:not(:disabled),
+#continue-yes-btn:hover:not(:disabled),
+#save-session-btn:hover:not(:disabled) {
+  background-color: var(--header-hover);
+}
+
+/* Destructive / End actions (#c93b3b) */
+#reset-btn,
+#end-session-btn,
+#end-cycle-completely-btn {
+  border: none;
+  background-color: var(--danger-color);
+  color: var(--white);
+}
+
+#reset-btn:hover:not(:disabled),
+#end-session-btn:hover:not(:disabled),
+#end-cycle-completely-btn:hover:not(:disabled) {
+  background-color: var(--danger-hover);
+}
+
+/* ----- Prompt Sections (End Cycle / Continue / End Session) ----- */
+#end-cycle-prompt,
+#continue-prompt {
+  text-align: center;
+}
+
+#end-cycle-prompt p,
+#continue-prompt p,
+#session-summary {
+  margin: 0 0 var(--space-4);
+  font-weight: 600;
+}
+
+footer {
+  margin-top: auto;
+  padding: var(--space-5);
+  background-color: #333333;
+  color: lightgray;
+  text-align: center;
+  font-size: var(--text-2);
+}
+
+
+#description-form {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+#description-form label {
+  font-weight: bold;
+  font-size: var(--text-2);
+}
+
+#description-form > div:last-child {
+  justify-content: flex-end;
+}

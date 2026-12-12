@@ -1,0 +1,500 @@
+/* ===================================================
+   REVIEWS PAGE CSS (r.css - Matches main.css)
+   =================================================== */
+
+:root {
+  /* ----- Colors from main.css ----- */
+  --bg-color: lightblue;
+  --header-color: #345c96;
+  --footer-color: #333333;
+  --text-color: #243b6b;
+  --white: white;
+
+  /* ----- Page-specific aliases ----- */
+  --bg: var(--bg-color);
+  --surface: var(--white);
+  --ink: var(--text-color);
+  --muted: var(--header-color);
+  --line: #cbd5e1;
+  --accent: var(--header-color);
+  --accent-ink: var(--white);
+  --star: #e39b00;
+  --err: #c93b3b;
+
+  /* ----- Fonts (10) ----- */
+  --font-1: Arial, Helvetica, sans-serif;
+  --font-2: Verdana, Geneva, sans-serif;
+  --font-3: Tahoma, sans-serif;
+  --font-4: "Trebuchet MS", sans-serif;
+  --font-5: "Segoe UI", sans-serif;
+  --font-6: Georgia, serif;
+  --font-7: "Times New Roman", Times, serif;
+  --font-8: Palatino, "Palatino Linotype", serif;
+  --font-9: "Courier New", monospace;
+  --font-10: Impact, sans-serif;
+
+  /* ----- Text sizes (10) ----- */
+  --text-1: 12px;
+  --text-2: 14px;
+  --text-3: 16px;
+  --text-4: 18px;
+  --text-5: 20px;
+  --text-6: 24px;
+  --text-7: 28px;
+  --text-8: 32px;
+  --text-9: 40px;
+  --text-10: 48px;
+
+  /* ----- Space sizes (10) ----- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  font-family: var(--font-1);
+  font-size: var(--text-3);
+}
+
+/* ----- Shared Header & Footer (if added to the page) ----- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: var(--space-4) var(--space-6);
+  background-color: var(--header-color);
+  color: var(--white);
+}
+
+
+footer {
+  margin-top: auto;
+  padding: 20px;
+  background-color: #333333;
+  color: lightgray;
+  text-align: center;
+  font-size: 14px;
+}
+
+footer a {
+  margin: 0 8px;
+  color: lightgray;
+}
+
+.logo {
+  font-size: var(--text-6);
+  font-weight: bold;
+}
+
+header nav a {
+  margin-left: var(--space-5);
+  color: var(--white);
+  text-decoration: none;
+}
+
+header nav a:hover {
+  text-decoration: underline;
+}
+
+footer {
+  margin-top: auto;
+  padding: var(--space-5);
+  background-color: var(--footer-color);
+  color: lightgray;
+  text-align: center;
+  font-size: var(--text-2);
+}
+
+footer a {
+  margin: 0 var(--space-2);
+  color: lightgray;
+}
+
+/* ----- Main Two-Column Layout ----- */
+.wrap {
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-4) var(--space-10);
+  display: grid;
+  gap: var(--space-8);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 52rem) {
+  .wrap {
+    grid-template-columns: 17rem 1fr;
+  }
+}
+
+h1 {
+  font-size: var(--text-6);
+  margin: 0 0 var(--space-1);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: var(--text-4);
+  margin: 0 0 var(--space-4);
+  font-weight: 700;
+}
+
+/* ----- Summary Sidebar Card (Matches #history-list cards) ----- */
+.summary {
+  align-self: start;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--header-color);
+  border-radius: 10px;
+  padding: var(--space-5);
+}
+
+@media (min-width: 52rem) {
+  .summary {
+    position: sticky;
+    top: var(--space-6);
+  }
+}
+
+.score {
+  font-size: var(--text-10);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.avg-stars {
+  color: var(--star);
+  font-size: var(--text-5);
+  letter-spacing: 0.05em;
+  margin-top: var(--space-1);
+}
+
+.count {
+  color: var(--muted);
+  margin: var(--space-1) 0 var(--space-5);
+  font-size: var(--text-2);
+}
+
+.bars {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr 2rem;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-2);
+}
+
+.bar .track {
+  height: 0.55rem;
+  background-color: #e6f0fa;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.bar .fill {
+  display: block;
+  height: 100%;
+  background-color: var(--star);
+  width: 0;
+  transition: width 0.3s ease;
+}
+
+.bar .n {
+  text-align: right;
+  color: var(--muted);
+}
+
+/* ----- Review Form Card ----- */
+form {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--header-color);
+  border-radius: 10px;
+  padding: var(--space-5);
+  margin-bottom: var(--space-8);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+
+label,
+legend {
+  font-weight: 600;
+  font-size: var(--text-2);
+}
+
+.opt {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  font: inherit;
+  color: inherit;
+  background-color: #f4f8fc;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 var(--space-4);
+}
+
+/* ----- Star Rating Input ----- */
+.stars {
+  position: relative;
+  display: inline-flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  margin-top: var(--space-1);
+}
+
+.stars input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.stars label {
+  font-size: var(--text-8);
+  line-height: 1;
+  padding: 0 2px;
+  color: var(--line);
+  cursor: pointer;
+}
+
+.stars label::before {
+  content: "\2605";
+}
+
+.stars input:checked ~ label,
+.stars label:hover,
+.stars label:hover ~ label {
+  color: var(--star);
+}
+
+.stars input:focus-visible + label {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ----- Primary Post Button (Matches main.css buttons) ----- */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+button {
+  font: inherit;
+  font-size: var(--text-2);
+  font-weight: 600;
+  cursor: pointer;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+  background-color: #274878;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(36, 59, 107, 0.15);
+}
+
+#status {
+  margin: 0;
+  font-size: var(--text-2);
+  color: var(--muted);
+}
+
+#status.error {
+  color: var(--err);
+  font-weight: bold;
+  font-size: var(--text-3);
+}
+
+/* ----- Sort Controls & Reviews List ----- */
+.list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+
+.list-head label {
+  font-weight: 600;
+  font-size: var(--text-2);
+  color: var(--ink);
+}
+
+select {
+  font: inherit;
+  font-size: var(--text-2);
+  font-weight: 600;
+  color: var(--ink);
+  background-color: var(--surface);
+  border: 1px solid rgba(36, 59, 107, 0.25);
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+#list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* ----- Individual Review Cards (Matches #history-list > div) ----- */
+.review {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--header-color);
+  border-radius: 10px;
+  padding: var(--space-4) var(--space-5);
+}
+
+.review .r-stars {
+  color: var(--star);
+  letter-spacing: 0.05em;
+  font-size: var(--text-4);
+}
+
+.review h3 {
+  margin: var(--space-1) 0 var(--space-2);
+  font-size: var(--text-4);
+  text-decoration: underline;
+}
+
+.review p {
+  margin: 0 0 var(--space-3);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  max-width: 65ch;
+}
+
+.meta {
+  font-size: var(--text-2);
+  color: var(--muted);
+}
+
+.meta strong {
+  color: var(--ink);
+}
+
+.review-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding-top: var(--space-3);
+  border-top: 1px solid #e2e8f0;
+}
+
+/* ----- Delete Button (Matches .card-delete-btn in main.css) ----- */
+.link-btn {
+  padding: 6px 12px;
+  border: 1px solid rgba(201, 59, 59, 0.35);
+  border-radius: 6px;
+  background-color: #fff5f5;
+  color: var(--err);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.link-btn:hover {
+  background-color: var(--err);
+  color: var(--white);
+  border-color: var(--err);
+}
+
+.link-btn.danger {
+  background-color: var(--err);
+  color: var(--white);
+  border-color: var(--err);
+}
+
+.confirm {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-2);
+}
+
+.empty {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--header-color);
+  border-radius: 10px;
+  padding: var(--space-5);
+  color: var(--muted);
+  font-weight: bold;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar .fill {
+    transition: none;
+  }
+}

@@ -1,0 +1,97 @@
+
+/* General */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Keep the footer at the bottom when the page content is short */
+footer {
+    margin-top: auto;
+}
+.page-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+section {
+    margin: 0 20px 30px;
+}
+
+/* Task Stats */
+
+.stats-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.stats-container h2 {
+    width: 100%;
+}
+
+.stats-container br {
+    display: none;
+}
+
+.stats-container > div {
+    flex: 1;
+    text-align: center;
+}
+
+/* Add New Task */
+
+#task-input {
+    width: 70%;
+    padding: 10px;
+}
+
+#add-task-btn {
+    padding: 10px 20px;
+    margin-left: 10px;
+}
+
+/* My Tasks Heading */
+
+#sort-priority {
+    margin-left: 10px;
+    padding: 5px;
+}
+
+/* Tasks List */
+
+#task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+}
+
+#task-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px;
+}
+
+#task-list li label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+#task-list li select {
+    margin-left: auto;
+}
+
+#task-list li button {
+    padding: 5px 12px;
+}
+

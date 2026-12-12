@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support - Pomodoro</title>
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">🍅 Pomodoro</div>
+  <nav>
+    <a href="../../pomo-page/pomodoro.html">Pomodoro</a>
+    <a href="../../final-style/ultimate.html">Ultimate</a>
+    <a href="../../todo/To do list.html">To Do List</a>
+    <a href="../../weekly.html">Weekly Goals</a>
+    <a href="../../Session-History/sessions.html">History</a>
+
+  </nav>
+</header>
+
+<main>
+
+  <!-- The form. onsubmit runs the JavaScript function below, but only
+       when every required box is filled correctly. -->
+  <form id="supportForm" onsubmit="showThanks(event)">
+
+    <h1>Contact us</h1>
+
+    <!-- Username (required) -->
+    <div class="field">
+      <label for="username">Username *</label>
+      <input type="text" id="username" name="username" required>
+      <p class="msg">Username is required.</p>
+    </div>
+
+    <!-- First name (optional) -->
+    <div class="field">
+      <label for="firstname">First name (optional)</label>
+      <input type="text" id="firstname" name="firstname">
+    </div>
+
+    <!-- Email (required) -->
+    <div class="field">
+      <label for="email">Email *</label>
+      <input type="email" id="email" name="email" placeholder="name@example.com"
+             pattern=".+@.+\.com" required>
+      <p class="msg">Invalid email</p>
+    </div>
+
+    <!-- Device (optional) -->
+    <div class="field">
+      <label for="device">Device (optional)</label>
+      <select id="device" name="device">
+        <option value="">Select your device</option>
+        <option>PC</option>
+        <option>Android phone</option>
+        <option>MacBook</option>
+        <option>iOS phone</option>
+        <option>Laptop</option>
+      </select>
+    </div>
+
+    <!-- Help category (required) -->
+    <div class="field">
+      <label for="category">Help category *</label>
+      <select id="category" name="category" required>
+        <option value="">Select a category</option>
+        <option>Account issues</option>
+        <option>Alarm issues</option>
+        <option>Privacy issues</option>
+        <option>Others</option>
+      </select>
+      <p class="msg">Please choose a help category.</p>
+    </div>
+
+    <!-- Issue description (required) -->
+    <div class="field">
+      <label for="description">Please describe your issue in details *</label>
+      <textarea id="description" name="description" required></textarea>
+      <p class="msg">Please describe your issue.</p>
+    </div>
+
+    <button type="submit">Submit</button>
+    <p class="msg form-msg">Please fill in all the required fields first.</p>
+
+  </form>
+
+</main>
+
+<!-- Thank-you popup (hidden until the form is submitted correctly) -->
+<div id="thanks">
+  <button type="button" id="closeBtn" onclick="closeThanks()">&times;</button>
+  <h2>Thank you for your time!</h2>
+  <p>We've received your message and will look into the issue<br>and get back to you as fast as possible.</p>
+</div>
+
+<footer>
+  <p>
+    Pomodoro Study Tracker &copy; 2026 |
+    <a href="../../review-page/Review.html">3gbak?</a>
+  </p>
+</footer>
+
+<script>
+  // Runs when the form is submitted correctly: show the thank-you popup
+  function showThanks(event) {
+    event.preventDefault();   // stop the page from reloading
+    document.getElementById("thanks").style.display = "block";
+  }
+
+  // Runs when the X is pressed: hide the popup and empty the form
+  function closeThanks() {
+    document.getElementById("thanks").style.display = "none";
+    document.getElementById("supportForm").reset();
+  }
+</script>
+
+</body>
+</html>

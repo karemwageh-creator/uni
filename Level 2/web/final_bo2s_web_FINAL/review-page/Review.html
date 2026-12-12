@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reviews</title>
+<link rel="stylesheet" href="review.css">
+
+</head>
+<body>
+
+<header>
+  <div class="logo">🍅 Pomodoro</div>
+  <nav aria-label="Main Navigation">
+    <a href="../pomo-page/pomodoro.html">Pomodoro</a>
+    <a href="../final-style/ultimate.html">Ultimate</a>
+    <a href="../todo/To do list.html">To Do List</a>
+    <a href="../weekly.html">Weekly Goals</a>
+    <a href="../Session-History/sessions.html">History</a>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <aside class="summary" aria-label="Rating summary">
+    <h1 id="product">Reviews</h1>
+    <div class="score" id="avg">0.0</div>
+    <div class="avg-stars" id="avgStars" aria-hidden="true">&#9734;&#9734;&#9734;&#9734;&#9734;</div>
+    <p class="count" id="count">No reviews yet</p>
+    <div class="bars" id="bars"></div>
+  </aside>
+
+  <main>
+    <h2>Write a review</h2>
+    <form id="reviewForm" novalidate>
+      <fieldset>
+        <legend>Your rating</legend>
+        <div class="stars">
+          <input type="radio" name="rating" id="s5" value="5"><label for="s5"><span class="sr">5 stars</span></label>
+          <input type="radio" name="rating" id="s4" value="4"><label for="s4"><span class="sr">4 stars</span></label>
+          <input type="radio" name="rating" id="s3" value="3"><label for="s3"><span class="sr">3 stars</span></label>
+          <input type="radio" name="rating" id="s2" value="2"><label for="s2"><span class="sr">2 stars</span></label>
+          <input type="radio" name="rating" id="s1" value="1"><label for="s1"><span class="sr">1 star</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="name">Your name</label>
+        <input type="text" id="name" maxlength="40" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="email">Your email <span class="opt">(not shown publicly)</span></label>
+        <input type="email" id="email" maxlength="100" autocomplete="email" inputmode="email">
+      </div>
+      <div class="field">
+        <label for="title">Headline <span class="opt">(optional)</span></label>
+        <input type="text" id="title" maxlength="80">
+      </div>
+      <div class="field">
+        <label for="text">Your review</label>
+        <textarea id="text" maxlength="1500"></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="postBtn">Post review</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <div class="list-head">
+      <h2 id="listTitle">All reviews</h2>
+      <div>
+        <label for="sort">Sort by </label>
+        <select id="sort">
+          <option value="new">Newest</option>
+          <option value="high">Highest rated</option>
+          <option value="low">Lowest rated</option>
+        </select>
+      </div>
+    </div>
+    <div id="list"></div>
+  </main>
+</div>
+
+ <footer>
+  <p>
+    Pomodoro Study Tracker &copy; 2026 |
+   <a href="../support/html/support.html">Support</a> 
+  </p>
+</footer>
+
+<script>
+// ----- Settings: change this to your product or page name -----
+const PRODUCT = "";
+const KEY = "reviews:v1";
+
+const $ = (s) => document.querySelector(s);
+// show any script error on the page instead of failing silently
+window.addEventListener("error", (e) => say("Error: " + e.message, true));
+const stars = (n) => "\u2605".repeat(n) + "\u2606".repeat(5 - n);
+
+function load() {
+  try {
+    const data = JSON.parse(localStorage.getItem(KEY));
+    return Array.isArray(data) ? data : [];
+  } catch (e) { return []; }
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(reviews)); } catch (e) {}
+}
+
+let reviews = load();
+let confirmingId = null;
+
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function render() {
+  const total = reviews.length;
+  const avg = total ? reviews.reduce((s, r) => s + r.rating, 0) / total : 0;
+
+  $("#avg").textContent = avg.toFixed(1);
+  $("#avgStars").textContent = stars(Math.round(avg));
+  $("#count").textContent = total === 0 ? "No reviews yet"
+    : total + (total === 1 ? " review" : " reviews");
+
+  // rating breakdown
+  const bars = $("#bars");
+  bars.textContent = "";
+  for (let n = 5; n >= 1; n--) {
+    const c = reviews.filter((r) => r.rating === n).length;
+    const pct = total ? (c / total) * 100 : 0;
+    const row = el("div", "bar");
+    row.append(el("span", "", n + "\u2605"));
+    const track = el("span", "track");
+    const fill = el("span", "fill");
+    fill.style.width = pct + "%";
+    track.append(fill);
+    row.append(track, el("span", "n", String(c)));
+    bars.append(row);
+  }
+
+  // list
+  const mode = $("#sort").value;
+  const sorted = reviews.slice().sort((a, b) =>
+    mode === "high" ? b.rating - a.rating || b.id - a.id
+    : mode === "low" ? a.rating - b.rating || b.id - a.id
+    : b.id - a.id);
+
+  const list = $("#list");
+  list.textContent = "";
+  if (!sorted.length) {
+    list.append(el("p", "empty", "No reviews yet. Be the first to write one."));
+    return;
+  }
+  sorted.forEach((r) => {
+    const item = el("article", "review");
+    const s = el("div", "r-stars", stars(r.rating));
+    s.setAttribute("role", "img");
+    s.setAttribute("aria-label", r.rating + " out of 5 stars");
+    item.append(s);
+    if (r.title) item.append(el("h3", "", r.title));
+    item.append(el("p", "", r.text));
+    const meta = el("div", "meta");
+    meta.append(el("strong", "", r.name), document.createTextNode(" wrote this on "));
+    const t = el("time", "", new Date(r.date).toLocaleDateString(undefined,
+      { year: "numeric", month: "short", day: "numeric" }));
+    t.dateTime = r.date;
+    meta.append(t);
+
+    const foot = el("div", "review-foot");
+    foot.append(meta);
+    if (confirmingId === r.id) {
+      const box = el("div", "confirm");
+      box.append(el("span", "", "Delete this review?"));
+      const yes = el("button", "link-btn danger", "Yes, delete");
+      yes.type = "button";
+      yes.addEventListener("click", () => {
+        reviews = reviews.filter((x) => x.id !== r.id);
+        confirmingId = null;
+        save();
+        say(""); // clear any old message
+        render();
+      });
+      const no = el("button", "link-btn", "Cancel");
+      no.type = "button";
+      no.addEventListener("click", () => { confirmingId = null; render(); });
+      box.append(yes, no);
+      foot.append(box);
+    } else {
+      const del = el("button", "link-btn", "Delete");
+      del.type = "button";
+      del.setAttribute("aria-label", "Delete review by " + r.name);
+      del.addEventListener("click", () => { confirmingId = r.id; render(); });
+      foot.append(del);
+    }
+    item.append(foot);
+    list.append(item);
+  });
+}
+
+function say(msg, isError) {
+  const s = $("#status");
+  s.textContent = msg;
+  s.className = isError ? "error" : "";
+}
+
+function postReview() {
+  const picked = document.querySelector('input[name="rating"]:checked');
+  const name = $("#name").value.trim();
+  const email = $("#email").value.trim();
+  const title = $("#title").value.trim();
+  const text = $("#text").value.trim();
+
+  // show the message and move the cursor to the missing field
+  const fail = (msg, field) => { say(msg, true); $(field).focus(); };
+
+  if (!picked) return fail("Choose a star rating.", "#s1");
+  if (!name) return fail("Enter your name.", "#name");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Enter a valid email address, like name@example.com.", "#email");
+  if (text.length < 5) return fail("Write at least 5 characters in your review.", "#text");
+
+  // The email is saved with the review but never displayed on the page.
+  reviews.unshift({
+    id: Date.now(),
+    rating: Number(picked.value),
+    name, email, title, text,
+    date: new Date().toISOString()
+  });
+  save();
+  $("#reviewForm").reset();
+  say("Review posted.");
+  $("#sort").value = "new";
+  render();
+  $("#listTitle").scrollIntoView({ behavior: "smooth" }); // go to the new review
+}
+
+// a normal click, so it also works where form submitting is blocked
+$("#postBtn").addEventListener("click", postReview);
+$("#reviewForm").addEventListener("submit", (e) => e.preventDefault());
+
+$("#sort").addEventListener("change", render);
+
+$("#product").textContent = PRODUCT + " reviews";
+document.title = PRODUCT + " reviews";
+render();
+</script>
+</body>
+</html>

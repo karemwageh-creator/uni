@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> To do List </title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="To do list.css">
+    <title> To do List</title>
+
+</head>
+  <header>
+    <div class="logo">🍅 Pomodoro</div>
+    <nav aria-label="Main Navigation">
+      <a href="../pomo-page/pomodoro.html">Pomodoro</a>
+      <a href="../final-style/ultimate.html">Ultimate</a>
+      <a href="../weekly.html">Weekly Goals</a>
+      <a href="../Session-History/sessions.html">History</a>
+      
+      
+    </nav>
+  </header>
+
+
+<div class="page-title">
+    <h1>To do List</h1>
+    <p>Organize your day and get things done.</p>
+</div>
+    <body>
+    <section>
+        <div class="stats-container">
+       <h2> Task Stats </h2> 
+      <div>
+    <h3>All Tasks</h3>
+    <p id="all-tasks-count">0</p>
+   </div>
+
+<div>
+    <h3>Completed Tasks</h3>
+    <p id="completed-tasks-count">0</p>
+</div>
+
+<div>
+    <h3>Cooking Tasks</h3>
+    <p id="pending-tasks-count">0</p>
+</div>
+    </section>
+ <section> 
+    <h2> Add New Task </h2>
+  <input type="text" id="task-input" placeholder="Enter your task">
+  <button type="button" id="add-task-btn">Add </button>
+ </section>
+
+<section>
+    <h2> My tasks </h2>
+    <div>
+    <label for="sort-priority">Sort By Priority:</label>
+
+    <select id="sort-priority">
+        <option value="high-low">High to Low</option>
+        <option value="low-high">Low to High</option>
+    </select>
+</div>
+    <ul id="task-list">
+    </ul>
+</section>
+<script src="To do list.js"> </script>
+</body>
+ <footer>
+  <p>
+    Pomodoro Study Tracker &copy; 2026 |
+   <a href="../support/html/support.html">Support</a> |
+    <a href="../review-page/Review.html">3gbak?</a>
+  </p>
+</footer>
+</html>

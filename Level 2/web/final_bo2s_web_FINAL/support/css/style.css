@@ -1,0 +1,118 @@
+/* ===== Support page styles =====
+   Colors, fonts, text sizes, space sizes, header and footer
+   come from main.css, so load main.css first. */
+
+main {
+  padding: var(--space-8) var(--space-4);
+}
+
+/* the white form card */
+form {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: var(--space-7);
+  background-color: var(--white);
+  border-radius: 10px;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+/* each label + box + message group */
+.field {
+  margin-bottom: var(--space-4);
+}
+
+label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-3);
+  font-family: inherit;
+  font-size: var(--text-3);
+  border: 2px solid gray;
+  border-radius: 6px;
+}
+
+textarea {
+  height: 120px;
+}
+
+/* ----- red errors ----- */
+
+/* red message under a box, hidden until the box is wrong */
+.msg {
+  display: none;
+  margin: var(--space-1) 0 0 0;
+  font-size: var(--text-1);
+  color: red;
+}
+
+/* a wrong box gets a red border and shows the message after it */
+:user-invalid {
+  border-color: red;
+}
+
+:user-invalid + .msg {
+  display: block;
+}
+
+/* ----- submit button ----- */
+button {
+  width: 100%;
+  padding: var(--space-4);
+  font-size: var(--text-3);
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  background-color: lightgray;   /* gray by default */
+  color: gray;
+}
+
+/* when the whole form is valid, the button turns blue */
+form:valid button {
+  background-color: royalblue;
+  color: var(--white);
+}
+
+/* message under the button, shown when a box is wrong */
+.form-msg {
+  display: none;
+  color: red;
+}
+
+form:has(:user-invalid) .form-msg {
+  display: block;
+}
+
+/* ----- thank-you popup (JavaScript) ----- */
+#thanks {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding-top: 25vh;
+  background-color: rgba(0, 0, 0, 0.85);
+  color: var(--white);
+  text-align: center;
+}
+
+#closeBtn {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-6);
+  width: auto;
+  padding: 0;
+  background: none;
+  color: var(--white);
+  font-size: var(--text-9);
+}
