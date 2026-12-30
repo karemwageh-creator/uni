@@ -17,7 +17,7 @@ class Node
 public:
     Car carData;
     Node *next;
-    Node *prev; // will be ignored when node used in stack
+    Node *prev;
 };
 
 // Doubly Linked List
@@ -96,6 +96,7 @@ public:
             while (current != NULL)
             {
                 cout << "\n------------\n";
+
                 cout << "Car ID: " << current->carData.id << "\n"
                                                              "Make: "
                      << current->carData.make << "\n"
@@ -200,25 +201,8 @@ public:
     }
 };
 
-// DO NOT STUDY this this is extra!!!!!!
-// void seedCars(CarsList& list, int& autonum) {
-//   Car sampleCars[] = {
-//     {++autonum, "2020", "18,500$", "Toyota", "Corolla"},
-//     {++autonum, "2009", "42,000$", "Toyota", "Land Cruiser"},
-//     {++autonum, "2016", "14,200$", "Hyundai", "Elantra"},
-//     {++autonum, "2021", "23,800$", "Kia", "Sportage"},
-//     {++autonum, "2023", "31,500$", "Mazda", "CX-5"}
-//   };
-
-//   for (Car& c : sampleCars) {
-//     list.insertLast(c);
-//   }
-// }
-
 int main()
 {
-
-    // seedCars(availableCars, autonum); //DO NOT STUDY
 
     int autonum = 0;
     CarsList availableCars;
@@ -229,7 +213,7 @@ int main()
     int infiniteLoopPrevention = 0;
     while (true)
     {
-        // avoid infinite loops (safety) will put in func later
+
         infiniteLoopPrevention++;
         if (infiniteLoopPrevention > 50)
         {

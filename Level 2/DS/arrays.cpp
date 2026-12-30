@@ -19,7 +19,7 @@ void view(const arr& t)
 
 
 
-void set(const arr& t){
+void set(arr& t){
 
     for(int i=0;i<t.length;i++){
         cout<<"Enter the "<<i+1<<"th element :";
@@ -29,8 +29,9 @@ void set(const arr& t){
 }
 
 
-void ins(const arr& t){
-    cout<<"Enter the index and the element you want :";int in,el;cin>>in>>el;
+void ins(arr& t){
+    cout<<"Enter the index and the element you want :";
+    int in,el;cin>>in>>el;
 
     
 }
